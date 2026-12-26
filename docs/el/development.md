@@ -27,8 +27,10 @@
 - **agevak** για το μοντέλο των χαρακτηριστικών στον αγώνα και τα patches, και **melanzalko**, **Rudi Assauer** και στους δημιουργούς των patches της κοινότητας.
 - **Lucas Pacheco** και σε όσους βοήθησαν στο CM0102 Rust (MIT).
 - **Scottapotamus** για το CM3 Utils και την τεκμηρίωση των παλιότερων παιχνιδιών.
-- **Tactic Benchmark League** και στους δημιουργούς των τακτικών του.
-- **Footballer**, **hodgy**, **Alan_v2**, **Bhaalspawn**, **Dermotron** και στους δημιουργούς των retro βάσεων.
+- **Nakre** και **Spectral** για το Tactic Benchmark League, και στους δημιουργούς των τακτικών του.
+- **Cam F**, **bruebous** και **guidocimm** για τις παλιές βάσεις, όπως 65-66, 70-71, 77-78 και 84-85.
+- **davdav** για την έρευνα στον κώδικα του παιχνιδιού, τη διόρθωση στα ονόματα των διαιτητών και τη δουλειά στο exe πίσω από τις παλιές βάσεις.
+- **Footballer**, **hodgy**, **Alan_v2**, **Bhaalspawn** και **Dermotron** για τη δουλειά τους σε πρωταθλήματα και χώρες.
 - **Sports Interactive** και **Eidos** για το παιχνίδι.
 
 Το site χρησιμοποιεί τη γραμματοσειρά Sofia Sans (SIL Open Font License 1.1).

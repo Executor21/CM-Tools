@@ -27,8 +27,10 @@ CM Tools stands on the work of the [champman0102 community](https://champman0102
 - **agevak** for the in-match attribute model and patches, and **melanzalko**, **Rudi Assauer** and the authors of the community patches.
 - **Lucas Pacheco** and contributors for CM0102 Rust (MIT).
 - **Scottapotamus** for CM3 Utils and its documentation of the older games.
-- The **Tactic Benchmark League** and the creators of its tactics.
-- **Footballer**, **hodgy**, **Alan_v2**, **Bhaalspawn**, **Dermotron** and the makers of the retro databases.
+- **Nakre** and **Spectral** for the Tactic Benchmark League, and the creators of its tactics.
+- **Cam F**, **bruebous** and **guidocimm** for the old databases, such as 65-66, 70-71, 77-78 and 84-85.
+- **davdav** for research on the game's code, the referee name fix and the exe work behind the old databases.
+- **Footballer**, **hodgy**, **Alan_v2**, **Bhaalspawn** and **Dermotron** for their work on leagues and nations.
 - **Sports Interactive** and **Eidos** for the game.
 
 This site uses the Sofia Sans typeface (SIL Open Font License 1.1).
