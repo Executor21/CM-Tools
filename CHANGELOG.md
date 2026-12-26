@@ -2,6 +2,7 @@
 
 ## 2026-12-26
 - Texts for the new releases: CM Database Tool 7.2, CM Scout 4.9, CM Save Editor 1.0, CM Patch Manager 2.3, CM Real Players Editor 1.6 and CM Database Builder 3.5.
+- Texts for CM Database Builder 3.6 (real players in the Time Machine) and CM Save Editor 1.1 (Suspensions).
 
 ## 1.0
 - First version of the CM Tools website, in English and Greek: Home, Applications, Downloads, Documentation, Compatibility and Development.

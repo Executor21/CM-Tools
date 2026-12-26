@@ -78,8 +78,8 @@
         "cm0102",
         "bosman"
       ],
-      "description_en": "Edits saved games: players, staff, contracts, clubs, injuries and shortlists. It validates the save and can change many people at once with a custom command.",
-      "description_el": "Επεξεργάζεται αποθηκευμένα παιχνίδια: παίκτες, προσωπικό, συμβόλαια, συλλόγους, τραυματισμούς και shortlists. Ελέγχει το save και μπορεί να αλλάξει πολλά πρόσωπα μαζί με μία εντολή.",
+      "description_en": "Edits saved games: players, staff, contracts, clubs, injuries, suspensions and shortlists. It validates the save and can change many people at once with a custom command.",
+      "description_el": "Επεξεργάζεται αποθηκευμένα παιχνίδια: παίκτες, προσωπικό, συμβόλαια, συλλόγους, τραυματισμούς, τιμωρίες και shortlists. Ελέγχει το save και μπορεί να αλλάξει πολλά πρόσωπα μαζί με μία εντολή.",
       "task_en": "Change something in a saved game",
       "task_el": "Άλλαξε κάτι σε αποθηκευμένο παιχνίδι",
       "core_version_file": "src/cm0102-core/VENDORED.md",

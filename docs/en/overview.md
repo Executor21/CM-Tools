@@ -21,7 +21,7 @@ What each tool can do, in a little more detail. Versions and files are in [Downl
 
 - New nations, clubs, players and staff, one by one, from Excel, or a whole division at once.
 - Swap League and Swap Nation: a nation takes the place of another in the leagues of the game.
-- Old Nations, such as the Soviet Union and Yugoslavia, and the Time Machine, which takes the database back to season 1980-81.
+- Old Nations, such as the Soviet Union and Yugoslavia, and the Time Machine, which takes the database back to season 1980-81, with the real players of that season if you have the old databases.
 - League Sizes, Promotion And Relegation, and Cups for the nations the program lists.
 - Import History and Move Dates.
 - Safe renaming, with one game exe made at the end.
@@ -30,6 +30,7 @@ What each tool can do, in a little more detail. Versions and files are in [Downl
 ## CM Save Editor
 
 - Players, staff, contracts, clubs, injuries and shortlists of a saved game.
+- Suspensions: who is suspended, for how long and why. Remove them for one player, a club or the whole save.
 - Custom Command changes a whole squad or list at once.
 - Check And Fix The Save finds broken links and other faults, and fixes those that can be fixed.
 
