@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-26
+- Texts for the new releases: CM Database Tool 7.2, CM Scout 4.9, CM Save Editor 1.0, CM Patch Manager 2.3, CM Real Players Editor 1.6 and CM Database Builder 3.5.
+
 ## 1.0
 - First version of the CM Tools website, in English and Greek: Home, Applications, Downloads, Documentation, Compatibility and Development.
 - Registry of the nine applications and the shared library in `data/applications.json`.

@@ -1,10 +1,9 @@
 ## Roadmap
 
-- **Next release of CM Database Builder.** Import History, Move Dates, Old Nations and Clubs Without A Nation are finished in the source code.
-- **League sizes.** Research on leagues with another number of clubs, one nation at a time.
-- **Time Machine.** Research on databases that start in an earlier year, such as 1980, with the nations, clubs and leagues of that time.
+- **Time Machine.** Season 1980-81 is in CM Database Builder. Research goes on for other seasons between 1965 and 2000.
+- **League sizes.** Research on more nations, one at a time.
 
-The last two are directions, not promises: they come out only if they work reliably in the game.
+These are directions, not promises: they come out only if they work reliably in the game.
 
 ## Contribute
 
