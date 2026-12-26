@@ -46,7 +46,7 @@ What each tool can do, in a little more detail. Versions and files are in [Downl
 
 ## CM Tactic Ranks
 
-- 5,063 tactics with their results over 100 seasons each.
+- 5,065 tactics with their results over 100 seasons each.
 - The pitch view of the game, comparison of up to five tactics, and one-click copy of the `.tct` file.
 
 ## CM3 Series Suite

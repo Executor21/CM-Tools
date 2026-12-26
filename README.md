@@ -13,7 +13,7 @@ The home of CM Tools, open source Windows tools for Championship Manager 01/02.
 | [CM Start Year](https://github.com/Executor21/CM-Start-Year) | Changes the year in which the game starts |
 | [CM Patch Manager](https://github.com/Executor21/CM-Patch-Manager) | Puts patches in the game and takes them out |
 | [CM Real Players Editor](https://github.com/Executor21/CM-Real-Players-Editor) | Edits the real players file of Bosman Edition |
-| [CM Tactic Ranks](https://github.com/Executor21/CM-Tactic-Ranks) | Ranks 5,063 tactics |
+| [CM Tactic Ranks](https://github.com/Executor21/CM-Tactic-Ranks) | Ranks 5,065 tactics |
 | [CM3 Series Suite](https://github.com/Executor21/CM3-Series-Suite) | Tools for CM 98/99, 99/00 and 00/01 |
 | [CM0102 Core](https://github.com/Executor21/CM0102-Tools-Core) | The library that the applications share |
 
