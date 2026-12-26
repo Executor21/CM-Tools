@@ -14,7 +14,7 @@
 
 ## Ποια εργαλεία δουλεύουν με το Bosman Edition;
 
-Τα CM Scout, CM Save Editor, CM Database Tool και CM Database Builder δουλεύουν και με τα δύο παιχνίδια. Το CM Real Players Editor είναι μόνο για το Bosman Edition. Τα CM Start Year και CM Patch Manager αλλάζουν το αρχικό `cm0102.exe`, και το Bosman Edition ξεκινά μόνο με ένα που δεν έχει αλλάξει. Δες τη [Συμβατότητα](page:compatibility).
+Τα CM Scout, CM Save Editor, CM Database Tool, CM Database Builder και CM Tactic Ranks δουλεύουν και με τα δύο παιχνίδια. Το CM Real Players Editor είναι μόνο για το Bosman Edition. Τα CM Start Year και CM Patch Manager αλλάζουν το αρχικό `cm0102.exe`, και το Bosman Edition ξεκινά μόνο με ένα που δεν έχει αλλάξει. Δες τη [Συμβατότητα](page:compatibility).
 
 ## Τρέχουν σε Mac ή Linux;
 

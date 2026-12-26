@@ -7,7 +7,7 @@
 
 - **CM Start Year** and **CM Patch Manager** work with the original `cm0102.exe`, version 3.9.68. The launcher of Bosman Edition starts only an untouched exe, so do not use a patched one there.
 - **CM Real Players Editor** needs Bosman Edition 0.8.0 or newer. The game reads `real_players.tsv` only together with `real_player_clubs.tsv` and `real_player_nations.tsv` from the same folder.
-- **CM Tactic Ranks** shows results of the original 3.68 match engine. In another version or in Bosman Edition the order of the tactics can be different.
+- **CM Tactic Ranks** is for both CM 01/02 and Bosman Edition. Its results were measured with the original 3.68 match engine, so in another version the order of the tactics can be different.
 - **CM Save Editor** can hold back or fix values that the game does not accept, but keep a copy of a save before you change it.
 - **Swap Nation** of CM Database Builder has 21 nations that can give their place. The calendar, the number of clubs and the rules stay those of the old league.
 

@@ -14,7 +14,7 @@ The files are not digitally signed, and Windows warns about unsigned files that 
 
 ## Which Tool Works With Bosman Edition?
 
-CM Scout, CM Save Editor, CM Database Tool and CM Database Builder work with both games. CM Real Players Editor is only for Bosman Edition. CM Start Year and CM Patch Manager change the original `cm0102.exe`, and Bosman Edition starts only with an untouched one. See [Compatibility](page:compatibility).
+CM Scout, CM Save Editor, CM Database Tool, CM Database Builder and CM Tactic Ranks work with both games. CM Real Players Editor is only for Bosman Edition. CM Start Year and CM Patch Manager change the original `cm0102.exe`, and Bosman Edition starts only with an untouched one. See [Compatibility](page:compatibility).
 
 ## Do The Tools Run On Mac Or Linux?
 

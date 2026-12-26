@@ -156,7 +156,8 @@
       "icon": "assets/icons/cm-tactic-ranks.png",
       "featured": false,
       "games": [
-        "cm0102"
+        "cm0102",
+        "bosman"
       ],
       "description_en": "Ranks 5,063 tactics of the Tactic Benchmark League, shows each one on a pitch, compares up to five of them, and copies the .tct file to your folder. Works without internet.",
       "description_el": "Κατατάσσει 5.063 τακτικές του Tactic Benchmark League, δείχνει καθεμία στο γήπεδο, συγκρίνει έως πέντε μαζί και αντιγράφει το αρχείο .tct στον φάκελό σου. Δουλεύει χωρίς internet.",
