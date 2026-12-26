@@ -1,0 +1,18 @@
+## Windows
+
+- The normal files need **Windows 10 or newer**. They are built with Electron 33.
+- The Windows 7 files run on **Windows 7, 8 and 8.1**. They are built with Electron 22, the last version that supports those systems.
+
+## Good To Know
+
+- **CM Start Year** and **CM Patch Manager** work with the original `cm0102.exe`, version 3.9.68. The launcher of Bosman Edition starts only an untouched exe, so do not use a patched one there.
+- **CM Real Players Editor** needs Bosman Edition 0.8.0 or newer. The game reads `real_players.tsv` only together with `real_player_clubs.tsv` and `real_player_nations.tsv` from the same folder.
+- **CM Tactic Ranks** shows results of the original 3.68 match engine. In another version or in Bosman Edition the order of the tactics can be different.
+- **CM Save Editor** can hold back or fix values that the game does not accept, but keep a copy of a save before you change it.
+- **Swap Nation** of CM Database Builder has 21 nations that can give their place. The calendar, the number of clubs and the rules stay those of the old league.
+
+## Databases Made With Older Versions
+
+- A database changed with CM Database Tool before 6.7 or with CM Database Builder before 2.7 can give foreign names to new players of a nation. Run Check Database, or Validate Database, once and apply the fix.
+- A database adapted with CM Database Tool before 6.5 needs Adapt To CM0102 again.
+- An exe changed with CM Start Year before 2.8 for a start before 2001 needs one Apply of the same year.

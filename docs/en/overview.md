@@ -1,0 +1,58 @@
+# Application Overview
+
+What each tool can do, in a little more detail. Versions and files are in [Downloads](page:downloads).
+
+## CM Scout
+
+- Player, staff and team search in a saved game or in a database folder, national teams included.
+- A rating for each role, and the attributes as the match engine uses them.
+- Lists for the game (`.pls`).
+
+## CM Database Tool
+
+- Editing of players, staff, clubs, nations, competitions, stadiums, cities, awards, referees, loans and future transfers.
+- Import and export with Excel and CSV, with a preview.
+- A full check with repairs, search for duplicates, and comparison of two databases.
+- Adapt To CM0102: older databases on the original exe.
+
+## CM Database Builder
+
+- New nations, clubs, players and staff, one by one, from Excel, or a whole division at once.
+- Swap League and Swap Nation: a nation takes the place of another in the leagues of the game.
+- Safe renaming, with one game exe made at the end.
+- Undo, Redo and Restore Backup.
+
+## CM Save Editor
+
+- Players, staff, contracts, clubs, injuries and shortlists of a saved game.
+- Custom Command changes a whole squad or list at once.
+- Validate finds and fixes faults of a save.
+
+## CM Start Year
+
+- A new start year, before or after 2001, with or without moving the dates.
+- Database Names: fits the exe to databases of other eras.
+- Options of CM0102Patcher, such as speed and screen resolution.
+
+## CM Patch Manager
+
+- 92 known patches in groups, each with a description and its author.
+- Every old byte is checked before a change, with backup and undo.
+- A scan for changes in the exe that no known patch explains.
+
+## CM Real Players Editor
+
+- Edits `real_players.tsv` of Bosman Edition with the rules of the game and warnings for mistakes.
+
+## CM Tactic Ranks
+
+- 5,063 tactics with their results over 100 seasons each.
+- The pitch view of the game, comparison of up to five tactics, and one-click copy of the `.tct` file.
+
+## CM3 Series Suite
+
+- For CM 98/99, 99/00 and 00/01: Patcher, Save Game Editor, Scout and Tactics Converter in one window.
+
+## CM0102 Core
+
+- The library that seven of the applications share. It is TypeScript code for developers, not a program.

@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "owner": "Executor21",
+  "applications": [
+    {
+      "id": "cm-scout",
+      "name": "CM Scout",
+      "repository": "Executor21/CM-Scout",
+      "category": "scouting",
+      "application_type": "application",
+      "release_tracking": true,
+      "icon": "assets/icons/cm-scout.png",
+      "featured": true,
+      "games": [
+        "cm0102",
+        "bosman"
+      ],
+      "description_en": "Searches every player, staff member and team in a saved game or a database, rates players for each role, and writes shortlists (.pls) that the game opens directly.",
+      "description_el": "Ψάχνει κάθε παίκτη, μέλος προσωπικού και ομάδα σε αποθηκευμένο παιχνίδι ή βάση, βαθμολογεί τους παίκτες ανά ρόλο και γράφει λίστες (.pls) που το παιχνίδι ανοίγει απευθείας.",
+      "task_en": "Find players and staff to sign",
+      "task_el": "Βρες παίκτες και προσωπικό για μεταγραφή",
+      "core_version_file": "lib/cm0102-core/package.json",
+      "forum_url": "https://champman0102.co.uk/viewtopic.php?t=11202",
+      "website_order": 1
+    },
+    {
+      "id": "cm-database-tool",
+      "name": "CM Database Tool",
+      "repository": "Executor21/CM-Database-Tool",
+      "category": "database",
+      "application_type": "application",
+      "release_tracking": true,
+      "icon": "assets/icons/cm-database-tool.png",
+      "featured": true,
+      "games": [
+        "cm0102",
+        "bosman"
+      ],
+      "description_en": "Edits, checks and repairs the game database: players, staff, clubs, nations and competitions, with Excel and CSV import and export. It also adapts older databases to the original CM 01/02 exe.",
+      "description_el": "Επεξεργάζεται, ελέγχει και επισκευάζει τη βάση του παιχνιδιού: παίκτες, προσωπικό, συλλόγους, χώρες και διοργανώσεις, με εισαγωγή και εξαγωγή Excel και CSV. Προσαρμόζει και παλιότερες βάσεις στο αρχικό exe του CM 01/02.",
+      "task_en": "Edit, check or repair a database",
+      "task_el": "Επεξεργάσου, έλεγξε ή επισκεύασε μια βάση",
+      "core_version_file": "src/cm0102-core/VENDORED.md",
+      "forum_url": "https://champman0102.co.uk/viewtopic.php?t=11226",
+      "website_order": 2
+    },
+    {
+      "id": "cm-database-builder",
+      "name": "CM Database Builder",
+      "repository": "Executor21/CM-Database-Builder",
+      "category": "database",
+      "application_type": "application",
+      "release_tracking": true,
+      "icon": "assets/icons/cm-database-builder.png",
+      "featured": true,
+      "games": [
+        "cm0102",
+        "bosman"
+      ],
+      "description_en": "Builds new databases with your own nations, clubs, players and staff. It swaps leagues between nations, imports people from Excel, and checks the limits of the game before anything is saved.",
+      "description_el": "Φτιάχνει νέες βάσεις με δικές σου χώρες, συλλόγους, παίκτες και προσωπικό. Ανταλλάσσει πρωταθλήματα μεταξύ χωρών, εισάγει πρόσωπα από Excel και ελέγχει τα όρια του παιχνιδιού πριν αποθηκευτεί οτιδήποτε.",
+      "task_en": "Build a new database",
+      "task_el": "Φτιάξε μια νέα βάση",
+      "core_version_file": "src/cm0102-core/VENDORED.md",
+      "forum_url": "https://champman0102.co.uk/viewtopic.php?t=11262",
+      "website_order": 3
+    },
+    {
+      "id": "cm-save-editor",
+      "name": "CM Save Editor",
+      "repository": "Executor21/CM-Save-Editor",
+      "category": "saves",
+      "application_type": "application",
+      "release_tracking": true,
+      "icon": "assets/icons/cm-save-editor.png",
+      "featured": false,
+      "games": [
+        "cm0102",
+        "bosman"
+      ],
+      "description_en": "Edits saved games: players, staff, contracts, clubs, injuries and shortlists. It validates the save and can change many people at once with a custom command.",
+      "description_el": "Επεξεργάζεται αποθηκευμένα παιχνίδια: παίκτες, προσωπικό, συμβόλαια, συλλόγους, τραυματισμούς και shortlists. Ελέγχει το save και μπορεί να αλλάξει πολλά πρόσωπα μαζί με μία εντολή.",
+      "task_en": "Change something in a saved game",
+      "task_el": "Άλλαξε κάτι σε αποθηκευμένο παιχνίδι",
+      "core_version_file": "src/cm0102-core/VENDORED.md",
+      "forum_url": "https://champman0102.co.uk/viewtopic.php?t=11251",
+      "website_order": 4
+    },
+    {
+      "id": "cm-start-year",
+      "name": "CM Start Year",
+      "repository": "Executor21/CM-Start-Year",
+      "category": "patching",
+      "application_type": "application",
+      "release_tracking": true,
+      "icon": "assets/icons/cm-start-year.png",
+      "featured": false,
+      "games": [
+        "cm0102"
+      ],
+      "description_en": "Changes the year in which a new game starts, with or without moving the dates of the database, and writes the names of other databases into the exe. It includes the main options of CM0102Patcher.",
+      "description_el": "Αλλάζει τη χρονιά που ξεκινά ένα νέο παιχνίδι, με ή χωρίς μετακίνηση των ημερομηνιών της βάσης, και γράφει στο exe τα ονόματα άλλων βάσεων. Περιέχει τις βασικές επιλογές του CM0102Patcher.",
+      "task_en": "Start the game in another year",
+      "task_el": "Ξεκίνα το παιχνίδι σε άλλη χρονιά",
+      "core_version_file": "src/cm0102-core/VENDORED.md",
+      "forum_url": "https://champman0102.co.uk/viewtopic.php?t=11250",
+      "website_order": 5
+    },
+    {
+      "id": "cm-patch-manager",
+      "name": "CM Patch Manager",
+      "repository": "Executor21/CM-Patch-Manager",
+      "category": "patching",
+      "application_type": "application",
+      "release_tracking": true,
+      "icon": "assets/icons/cm-patch-manager.png",
+      "featured": true,
+      "games": [
+        "cm0102"
+      ],
+      "description_en": "Shows which known patches are in your cm0102.exe and puts them in or takes them out, with a check of every old byte, a backup and undo. It also lists changes that no known patch explains.",
+      "description_el": "Δείχνει ποια γνωστά patches έχει το cm0102.exe σου και τα βάζει ή τα βγάζει, με έλεγχο κάθε παλιού byte, αντίγραφο ασφαλείας και αναίρεση. Δείχνει και αλλαγές που δεν εξηγεί κανένα γνωστό patch.",
+      "task_en": "Put patches in the game, or take them out",
+      "task_el": "Βάλε ή βγάλε patches στο παιχνίδι",
+      "core_version_file": "src/cm0102-core/VENDORED.md",
+      "forum_url": "https://champman0102.co.uk/viewtopic.php?t=11252",
+      "website_order": 6
+    },
+    {
+      "id": "cm-real-players-editor",
+      "name": "CM Real Players Editor",
+      "repository": "Executor21/CM-Real-Players-Editor",
+      "category": "database",
+      "application_type": "application",
+      "release_tracking": true,
+      "icon": "assets/icons/cm-real-players-editor.png",
+      "featured": false,
+      "games": [
+        "bosman"
+      ],
+      "description_en": "Edits the real_players.tsv file of CM 01/02 Bosman Edition, the list of real players who join the game as it goes on, using the rules of the game itself.",
+      "description_el": "Επεξεργάζεται το αρχείο real_players.tsv του CM 01/02 Bosman Edition, τη λίστα με τους πραγματικούς παίκτες που μπαίνουν στο παιχνίδι όσο προχωρά, με τους κανόνες του ίδιου του παιχνιδιού.",
+      "task_en": "Choose the real players who join Bosman Edition",
+      "task_el": "Διάλεξε τους πραγματικούς παίκτες του Bosman Edition",
+      "core_version_file": null,
+      "forum_url": "https://champman0102.co.uk/viewtopic.php?t=11203",
+      "website_order": 7
+    },
+    {
+      "id": "cm-tactic-ranks",
+      "name": "CM Tactic Ranks",
+      "repository": "Executor21/CM-Tactic-Ranks",
+      "category": "tactics",
+      "application_type": "application",
+      "release_tracking": true,
+      "icon": "assets/icons/cm-tactic-ranks.png",
+      "featured": false,
+      "games": [
+        "cm0102"
+      ],
+      "description_en": "Ranks 5,063 tactics of the Tactic Benchmark League, shows each one on a pitch, compares up to five of them, and copies the .tct file to your folder. Works without internet.",
+      "description_el": "Κατατάσσει 5.063 τακτικές του Tactic Benchmark League, δείχνει καθεμία στο γήπεδο, συγκρίνει έως πέντε μαζί και αντιγράφει το αρχείο .tct στον φάκελό σου. Δουλεύει χωρίς internet.",
+      "task_en": "Pick a tactic with proven results",
+      "task_el": "Διάλεξε τακτική με δοκιμασμένα αποτελέσματα",
+      "core_version_file": null,
+      "forum_url": "https://champman0102.co.uk/viewtopic.php?t=11249",
+      "website_order": 8
+    },
+    {
+      "id": "cm3-series-suite",
+      "name": "CM3 Series Suite",
+      "repository": "Executor21/CM3-Series-Suite",
+      "category": "suite",
+      "application_type": "application",
+      "release_tracking": true,
+      "icon": "assets/icons/cm3-series-suite.png",
+      "featured": false,
+      "games": [
+        "cm9899",
+        "cm9900",
+        "cm0001"
+      ],
+      "description_en": "One app for the three older games, CM 98/99, 99/00 and 00/01: a patcher, a save game editor, a scout, and a converter for tactics made in CM 01/02.",
+      "description_el": "Μία εφαρμογή για τα τρία παλιότερα παιχνίδια, CM 98/99, 99/00 και 00/01: patcher, επεξεργασία αποθηκευμένων παιχνιδιών, scout και μετατροπή τακτικών από το CM 01/02.",
+      "task_en": "Play CM 98/99, 99/00 or 00/01",
+      "task_el": "Παίξε CM 98/99, 99/00 ή 00/01",
+      "core_version_file": "lib/cm0102-core/package.json",
+      "forum_url": "https://champman0102.co.uk/viewtopic.php?t=11257",
+      "website_order": 9
+    },
+    {
+      "id": "cm0102-core",
+      "name": "CM0102 Core",
+      "repository": "Executor21/CM0102-Tools-Core",
+      "category": "library",
+      "application_type": "library",
+      "release_tracking": false,
+      "icon": "assets/icons/cm0102-core.svg",
+      "featured": false,
+      "games": [
+        "cm0102",
+        "bosman"
+      ],
+      "description_en": "The shared library behind the applications. It reads and writes the saves and databases of CM 01/02 and holds the common rules and checks. It is for developers and has nothing to install.",
+      "description_el": "Η κοινή βιβλιοθήκη πίσω από τις εφαρμογές. Διαβάζει και γράφει τα saves και τις βάσεις του CM 01/02 και κρατά τους κοινούς κανόνες και ελέγχους. Είναι για προγραμματιστές και δεν εγκαθίσταται.",
+      "task_en": null,
+      "task_el": null,
+      "core_version_file": null,
+      "forum_url": null,
+      "website_order": 10
+    }
+  ]
+}

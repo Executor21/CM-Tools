@@ -1,0 +1,16 @@
+{
+  "name": "cm-tools-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The official website of CM Tools, open source Windows tools for Championship Manager 01/02",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "fetch": "node scripts/fetch-releases.mjs",
+    "validate": "node scripts/validate-data.mjs",
+    "build": "node scripts/build-site.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "serve": "python3 -m http.server 8080 --directory _site"
+  }
+}

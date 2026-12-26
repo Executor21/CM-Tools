@@ -1,0 +1,78 @@
+name: Update releases and deploy the site
+
+on:
+  schedule:
+    - cron: '17 5 * * *' # every day, a little after 05:00 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['assets/**', 'css/**', 'data/**', 'docs/**', 'js/**', 'scripts/**', 'tests/**', 'package.json', '.github/workflows/update-releases.yml']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      failed: ${{ steps.fetch.outputs.failed }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Check the registry and the translations
+        run: node scripts/validate-data.mjs
+      - name: Run the tests
+        run: npm test
+      - name: Read the releases from GitHub
+        id: fetch
+        run: node scripts/fetch-releases.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SITE_URL: ${{ vars.SITE_URL }}
+      - name: Check the release data
+        run: node scripts/validate-data.mjs
+      - name: Build the site
+        run: node scripts/build-site.mjs
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    # Pages of a free account need a public repository. A pull request is only built.
+    if: github.event_name != 'pull_request' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
+
+  # The site is up with the last valid data. This job is red so that the owner hears about it.
+  report:
+    needs: [build, deploy]
+    if: always() && needs.build.outputs.failed != ''
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: |
+          echo "::error title=Some releases were not refreshed::$FAILED"
+          exit 1
+        env:
+          FAILED: ${{ needs.build.outputs.failed }}

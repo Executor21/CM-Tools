@@ -1,0 +1,4 @@
+_site/
+node_modules/
+# Made by the workflow at every deployment
+data/releases.json
