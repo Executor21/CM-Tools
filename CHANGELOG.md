@@ -3,6 +3,7 @@
 ## 2026-12-27
 - Visit counter at the bottom of every page, in English and Greek, without an account or cookies.
 - Download of the Players And Staff Pool next to CM Database Builder. It shows by itself once a release has the file, and always in its newest version.
+- Texts for CM Database Builder 4.2: four seasons in the Time Machine and the Players And Staff Pool.
 
 ## 2026-12-26
 - Texts for the new releases: CM Database Tool 7.2, CM Scout 4.9, CM Save Editor 1.0, CM Patch Manager 2.3, CM Real Players Editor 1.6 and CM Database Builder 3.5.

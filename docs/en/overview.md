@@ -21,7 +21,8 @@ What each tool can do, in a little more detail. Versions and files are in [Downl
 
 - New nations, clubs, players and staff, one by one, from Excel, or a whole division at once.
 - Swap League and Swap Nation: a nation takes the place of another in the leagues of the game.
-- Old Nations, such as the Soviet Union and Yugoslavia, and the Time Machine, which takes the database back to season 1980-81, with the real players of that season if you have the old databases.
+- Old Nations, such as the Soviet Union and Yugoslavia, and the Time Machine, which takes the database back to season 1970-71, 1977-78, 1980-81 or 1984-85 with 15 playable nations. The real players of the season come from the Players And Staff Pool or from the old databases that you have.
+- Players And Staff Pool, an optional file with about 791,000 players and coaches and their careers, which you can search, correct and add to.
 - League Sizes, Promotion And Relegation, and Cups for the nations the program lists.
 - Import History and Move Dates.
 - Safe renaming, with one game exe made at the end.
