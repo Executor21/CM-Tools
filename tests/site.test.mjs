@@ -26,6 +26,7 @@ const LISTS = {
   'CM-Scout': (r) => [release(r, 'CMScout5.0', '2026-12-26T00:00:00Z', ALL, { prerelease: true }), release(r, 'CMScout4.8', '2026-12-24T00:00:00Z', ALL)],
   'CM-Save-Editor': (r) => [release(r, 'CMSaveEditor0.9', '2026-12-24T00:00:00Z', ['A.x64.exe'])], // builds are missing
   'CM-Patch-Manager': (r) => [release(r, 'CMPatchManager2.0', '2026-12-24T00:00:00Z', [])], // no files
+  'CM-Database-Builder': (r) => [release(r, 'B4.3', '2026-12-25T00:00:00Z', ALL), release(r, 'B4.2', '2026-12-24T00:00:00Z', [...ALL, 'Players.And.Staff.Pool.1.4.zip'])],
   'CM-Tactic-Ranks': () => [], // no release
   'CM-Start-Year': (r) => [release(r, 'Odd', '2026-12-24T00:00:00Z', ALL, { name: NAUGHTY })], // no version in the tag
 };
@@ -77,6 +78,10 @@ test('missing releases, missing files and odd names are shown as they are', asyn
   assert.doesNotMatch(html, /CMScout5\.0/);
   assert.doesNotMatch(html, /<img src=x/);
   assert.match(html, /&lt;img src=x/);
+  for (const folder of ['', 'el/']) {
+    assert.match(article(page(`${folder}downloads`), 'cm-database-builder'), /id="players-and-staff-pool"[\s\S]*B4\.2\/Players\.And\.Staff\.Pool\.1\.4\.zip"/);
+    assert.match(article(page(`${folder}applications`), 'cm-database-builder'), /downloads\/#players-and-staff-pool"/);
+  }
   assert.match(article(html, 'cm0102-core'), /Development library/);
 });
 

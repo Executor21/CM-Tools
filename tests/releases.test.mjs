@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { buildOfAsset, changesOf, coreVersionOf, isReleaseUrl, readRelease, selectStable, versionOfTag } from '../scripts/lib/releases.mjs';
+import { buildOfAsset, changesOf, coreVersionOf, isReleaseUrl, readRelease, selectExtraFile, selectStable, versionOfTag } from '../scripts/lib/releases.mjs';
 
 const release = (tag, date, more = {}) => ({ tag_name: tag, name: tag, draft: false, prerelease: false, published_at: date, html_url: `https://github.com/Executor21/CM-Scout/releases/tag/${tag}`, assets: [], ...more });
 
@@ -43,6 +43,16 @@ test('files that are not ready or point elsewhere are left out', () => {
   const file = (name, more) => ({ name, state: 'uploaded', size: 5, browser_download_url: `https://github.com/Executor21/CM-Scout/releases/download/t/${name}`, ...more });
   const read = readRelease(release('CMScout4.8', '2026-12-24T10:00:00Z', { assets: [file('A.x64.exe'), file('A.x32.exe', { state: 'starter' }), file('A.Win7.x64.exe', { browser_download_url: 'https://example.com/a.exe' })] }), 'Executor21');
   assert.deepEqual(read.assets.map((a) => a.name), ['A.x64.exe']);
+});
+
+test('the extra file is the highest version in any stable release', () => {
+  const pool = (tag, date, names, more) => release(tag, date, { ...more, assets: names.map((name) => ({ name, state: 'uploaded', size: 5, browser_download_url: `https://github.com/Executor21/CM-Database-Builder/releases/download/${tag}/${name}` })) });
+  const pick = (...list) => selectExtraFile(list, 'Players And Staff Pool', 'Executor21');
+  const old = pool('B4.2', '2026-12-27T10:00:00Z', ['Players.And.Staff.Pool.1.9.zip', 'B.x64.exe']);
+  assert.equal(pick(pool('B4.3', '2026-12-28T10:00:00Z', ['B.x64.exe']), old).version, '1.9', 'a release without the file does not hide it');
+  assert.equal(pick(old, pool('B4.1', '2026-12-26T10:00:00Z', ['Players And Staff Pool 2.0.zip'])).version, '2.0');
+  assert.equal(pick(old, pool('B5.0', '2026-12-29T10:00:00Z', ['Players.And.Staff.Pool.3.0.zip'], { prerelease: true })).version, '1.9');
+  assert.equal(pick(pool('B4.2', '2026-12-27T10:00:00Z', ['Players.And.Staff.Pool.zip', 'Other.1.4.zip'])), null);
 });
 
 test('the changes come from the section of that version only', () => {

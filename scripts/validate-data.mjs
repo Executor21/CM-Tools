@@ -26,6 +26,10 @@ export function validateRegistry(registry) {
     check(Array.isArray(app.games) && app.games.length > 0, `${at}: games`);
     check(app.forum_url === null || /^https:\/\//.test(app.forum_url ?? ''), `${at}: forum_url`);
     check(isText(app.icon) && existsSync(join(ROOT, app.icon)), `${at}: icon file is missing`);
+    if (app.extra_file) {
+      for (const key of ['name', 'description_en', 'description_el']) check(isText(app.extra_file[key]), `${at}: extra_file ${key} is missing`);
+      check(/^[a-z0-9-]+$/.test(app.extra_file.id ?? '') && !apps.some((a) => a.id === app.extra_file.id), `${at}: extra_file id`);
+    }
     check(!Object.keys(app).some((k) => /^(version|latest|release_date)/.test(k)), `${at}: versions do not belong in the registry`);
   }
   return problems;
@@ -58,6 +62,12 @@ export function validateReleases(data, registry) {
     check(r.stale === false || data.failed.includes(app.id), `${app.id}: stale but not in the failed list`);
     check(Array.isArray(r.changes) && r.changes.every(isText), `${app.id}: changes`);
     for (const key of ['source_version', 'core_version']) check(r[key] === null || /^\d+(\.\d+)+/.test(r[key]), `${app.id}: ${key}`);
+    const x = r.extra_file;
+    if (x) {
+      check(isText(x.name) && /^\d+\.\d+$/.test(x.version) && Number.isFinite(x.size) && x.size > 0, `${app.id}: extra file`);
+      check(isReleaseUrl(x.url, registry.owner), `${app.id}: address of the extra file`);
+      check(x.sha256 === null || /^[0-9a-f]{64}$/.test(x.sha256), `${app.id}: checksum of the extra file`);
+    }
     if (!r.release) continue;
     check(isText(r.release.tag) && isText(r.release.name), `${app.id}: tag or name`);
     check(isDate(r.release.published_at), `${app.id}: published_at`);

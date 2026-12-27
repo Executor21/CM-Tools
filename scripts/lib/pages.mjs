@@ -55,6 +55,15 @@ export function renderPage(site) {
     const label = t('rel.download_for', { app: app.name, v, build: text[`build.${file.build}`], size: size(file.size) });
     return `<a class="button${main ? '' : ' quiet'}" href="${h(file.url)}" aria-label="${label}"><span>${t(`build.${file.build}`)}</span><small>${size(file.size)}</small></a>`;
   };
+  // A file that goes with an application. It shows by itself once a release has it.
+  const extraOf = (app) => app.extra_file && info(app).extra_file;
+  const extraFile = (app) => {
+    const file = extraOf(app);
+    if (!file) return '';
+    const name = h(app.extra_file.name);
+    return `<section class="extra" id="${h(app.extra_file.id)}"><h3>${name}</h3><p class="hint">${h(app.extra_file[`description_${lang}`])}</p>
+<a class="button quiet" href="${h(file.url)}" aria-label="${t('rel.download_file', { name: app.extra_file.name, v: file.version, size: size(file.size) })}"><span>${t('rel.download')} ${h(file.version)}</span><small>${size(file.size)}</small></a></section>`;
+  };
   const versionLine = (app) => {
     const r = info(app);
     if (app.application_type === 'library') return `<p class="version">${r.source_version ? `<strong>${t('rel.library_version', { v: r.source_version })}</strong> ` : ''}<span>${t('rel.library')}</span></p>`;
@@ -65,6 +74,7 @@ export function renderPage(site) {
     const r = info(app);
     const url = repoUrl(app);
     return [
+      extraOf(app) && page.id !== 'downloads' && `<a href="${to('downloads')}#${h(app.extra_file.id)}">${h(app.extra_file.name)}</a>`,
       r.release && ext(r.release.url, t('rel.latest')),
       app.release_tracking && ext(`${url}/releases`, t('rel.all')),
       ext(r.release ? `${url}/tree/${encodeURIComponent(r.release.tag)}` : url, r.release?.version ? t('rel.source_release', { v: r.release.version }) : t('rel.source')),
@@ -123,12 +133,12 @@ ${[...TEAM].reverse().map((line) => `<ul>${line.map((id) => {
 <div class="downloads">${apps.map((app) => {
     const r = info(app);
     const files = filesOf(app);
-    const sums = files.filter((f) => f.sha256);
+    const sums = [...files, extraOf(app)].filter((f) => f?.sha256);
     return `<article class="download" id="${h(app.id)}"><header>${icon(app, 56)}<div><h2>${h(app.name)}</h2>${r.status === 'unavailable' && app.release_tracking ? '' : versionLine(app)}</div></header>
 <div>${files.length ? `<div class="files">${files.map((f) => fileButton(app, f, f.build === 'x64')).join('')}</div>${files.length < BUILDS.length ? `<p class="hint">${t('rel.partial')}</p>` : ''}`
     : app.release_tracking ? `<p class="hint">${t(r.release ? 'rel.no_assets' : r.status === 'no_release' ? 'rel.none' : 'rel.unavailable')}</p><p>${ext(r.release?.url ?? `${repoUrl(app)}/releases`, t('rel.view_github'), 'button quiet')}</p>`
       : `<p class="hint">${describe(app)}</p>`}
-<ul class="links">${linksOf(app)}</ul>
+${extraFile(app)}<ul class="links">${linksOf(app)}</ul>
 ${sums.length ? `<details><summary>${t('dl.checksums')}</summary><p class="hint">${t('dl.checksums_intro')}</p><dl class="sums">${sums.map((f) => `<div><dt>${h(f.name)}</dt><dd><code>${h(f.sha256)}</code></dd></div>`).join('')}</dl></details>` : ''}</div></article>`;
   }).join('\n')}</div>${checked}</div>`,
 

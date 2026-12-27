@@ -41,12 +41,15 @@ The only request to another site is the visit counter at the bottom of the pages
 | What | Where |
 |---|---|
 | An application, its description or its order | `data/applications.json` |
+| An extra file that goes with an application, such as Players And Staff Pool | `extra_file` in `data/applications.json` |
 | Texts of the interface | `data/translations.json` |
 | Guides, compatibility notes, roadmap, credits | `docs/en/` and `docs/el/` |
 | Look | `css/style.css` |
 | Pages | `scripts/lib/pages.mjs` |
 
 Versions, dates and download links are never written by hand.
+
+An extra file is found by its name, `Players And Staff Pool x.y.zip` (GitHub writes the spaces as dots), in any stable release of its application. The highest version is shown, so it does not have to be uploaded again with every release. Until there is one, nothing is shown.
 
 If a repository is renamed, GitHub sends the old address to the new one, and the site shows the new name by itself.
 

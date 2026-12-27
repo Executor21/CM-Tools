@@ -63,6 +63,12 @@
       "task_el": "Φτιάξε μια νέα βάση",
       "core_version_file": "src/cm0102-core/VENDORED.md",
       "forum_url": "https://champman0102.co.uk/viewtopic.php?t=11262",
+      "extra_file": {
+        "id": "players-and-staff-pool",
+        "name": "Players And Staff Pool",
+        "description_en": "Optional file with real players and coaches and their careers. Unzip it, then choose Game World > Players And Staff Pool in CM Database Builder and show it the .cmpool file. You can then use it for the real players of the Time Machine.",
+        "description_el": "Προαιρετικό αρχείο με πραγματικούς παίκτες και προπονητές και την καριέρα τους. Αποσυμπίεσέ το, διάλεξε Game World > Players And Staff Pool στο CM Database Builder και δείξε του το αρχείο .cmpool. Μετά το χρησιμοποιείς για τους πραγματικούς παίκτες του Time Machine."
+      },
       "website_order": 3
     },
     {
