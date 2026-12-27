@@ -127,6 +127,7 @@ test('every page exists in both languages and every inner link and anchor leads 
     const html = readFileSync(join(site, file), 'utf8');
     const greek = file.startsWith('el');
     assert.match(html, new RegExp(`<html lang="${greek ? 'el' : 'en'}">`));
+    assert.match(html, /<p class="visits"[^>]* hidden>/, `${file}: the counter stays hidden until it has a number`);
     assert.equal(html.match(/<h1/g).length, 1, `${file}: one h1`);
     assert.doesNotMatch(html, /undefined|\{\w+\}|NaN/, file);
     for (const [, href] of html.matchAll(/(?:href|src)="([^"]*)"/g)) {

@@ -30,7 +30,9 @@ Each tool has its own repository and releases. This repository holds only the we
 3. `scripts/build-site.mjs` writes the finished pages to `_site/`.
 4. `.github/workflows/update-releases.yml` runs all this every day, on request, and after a change on `main`, and puts the result on GitHub Pages.
 
-The pages are complete HTML in both languages, so they work without JavaScript and nothing has to load after the page. There are no dependencies, no trackers and no requests to other sites.
+The pages are complete HTML in both languages, so they work without JavaScript and nothing has to load after the page. There are no dependencies and no cookies.
+
+The only request to another site is the visit counter at the bottom of the pages, [Abacus](https://v2.jasoncameron.dev/abacus), a free open source service that needs no account. A browser counts once a day, however many pages it opens; the date of the last count stays in the browser. Only the published site counts, not a copy on your PC. If the service does not answer, the line is not shown. The service deletes a counter that nobody has opened for six months. Its address is in `scripts/lib/pages.mjs`.
 
 `data/releases.json` is not in the repository, because every run makes it again. If GitHub does not answer for one repository, its last valid data is taken from the live site, the page says so, and the run ends red. If nothing can be read, nothing is published and the live site stays as it is.
 

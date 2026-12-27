@@ -3,6 +3,9 @@ import { BUILDS } from './releases.mjs';
 import { markdown } from './markdown.mjs';
 import { SITE_URL, escapeHtml as h } from './util.mjs';
 
+// Free counter without an account (https://v2.jasoncameron.dev/abacus). js/app.js does the counting.
+const COUNTER = { origin: 'https://abacus.jasoncameron.dev', key: 'executor21-cm-tools/visits' };
+
 export const PAGES = [
   { id: 'home', path: '' },
   { id: 'applications', path: 'applications/' },
@@ -178,7 +181,7 @@ ${apps.map((a) => `<tr><th scope="row"><a href="${to('applications')}#${h(a.id)}
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src ${COUNTER.origin}; base-uri 'none'; form-action 'none'">
 <title>${title}</title>
 <meta name="description" content="${description}">
 <meta name="color-scheme" content="dark">
@@ -213,7 +216,7 @@ ${page.id === 'e404' ? '<meta name="robots" content="noindex">' : `<link rel="ca
 <main id="content">
 ${body}
 </main>
-<footer><div class="wrap"><p>${t('footer.license')} ${ext(`https://github.com/${registry.owner}`, 'GitHub')}</p><p>${t('footer.trademark')}</p><p>© 2026 Executor21</p></div></footer>
+<footer><div class="wrap"><p>${t('footer.license')} ${ext(`https://github.com/${registry.owner}`, 'GitHub')}</p><p>${t('footer.trademark')}</p>${page.id === 'e404' ? '' : `<p class="visits" data-origin="${COUNTER.origin}" data-key="${COUNTER.key}" hidden>${t('footer.visits')} <strong></strong></p>`}<p>© 2026 Executor21</p></div></footer>
 </body>
 </html>
 `;

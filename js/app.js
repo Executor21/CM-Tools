@@ -28,3 +28,22 @@ if (filter) {
     if (card?.hidden) { show(''); card.scrollIntoView(); }
   });
 }
+
+// Visit counter. A browser counts once a day. Without an answer from the service the line stays hidden.
+const visits = document.querySelector('.visits');
+const published = document.querySelector('link[rel=canonical]')?.href;
+// After "load", so that a page that sends the visitor on to the other language does not count too.
+if (visits && published && new URL(published).origin === location.origin) addEventListener('load', async () => {
+  const KEY = 'cm-tools.counted';
+  const today = new Date().toDateString();
+  let counted = true; // with storage off, only show the number
+  try { counted = localStorage.getItem(KEY) === today; } catch { /* storage is off */ }
+  try {
+    const response = await fetch(`${visits.dataset.origin}/${counted ? 'get' : 'hit'}/${visits.dataset.key}`, { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(8000) });
+    const { value } = await response.json();
+    if (!response.ok || !Number.isInteger(value)) return;
+    if (!counted) localStorage.setItem(KEY, today);
+    visits.querySelector('strong').textContent = value.toLocaleString(document.documentElement.lang);
+    visits.hidden = false;
+  } catch { /* the service is down: nothing is shown */ }
+});
