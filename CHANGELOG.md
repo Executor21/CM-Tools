@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-30
+- Texts for the new releases: CM Database Builder 4.4 with the Players And Staff Pool 1.8, CM Database Tool 7.6, CM Start Year 3.0, CM Patch Manager 2.5 and CM Save Editor 1.2.
+
 ## 2026-12-27
 - Visit counter at the bottom of every page, in English and Greek, without an account or cookies.
 - Download of the Players And Staff Pool next to CM Database Builder. It shows by itself once a release has the file, and always in its newest version.

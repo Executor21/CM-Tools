@@ -12,17 +12,21 @@ What each tool can do, in a little more detail. Versions and files are in [Downl
 ## CM Database Tool
 
 - Editing of players, staff, clubs, nations, competitions, stadiums, cities, awards, referees, loans and future transfers.
-- Import and export with Excel and CSV, with a preview.
-- A full check of every link in the database with repairs, search for duplicates, and comparison of two databases.
+- Import and export with Excel and CSV, with a preview: people, clubs, referees, and the histories of competitions, awards and careers.
+- A full check of every link in the database. Every problem shows its ways out with one marked Recommended, one button does them all, and one Undo takes them back.
+- Search for duplicates, and comparison of two databases.
 - Safe deletion of clubs, stadiums and cities.
-- Adapt To CM0102: older databases on the original exe.
+- Adapt To CM0102: older databases on the original exe, and the whole database of CM3 98/99, CM 99/00 or CM 00/01 in one go.
 
 ## CM Database Builder
 
+- Create A Game: from your game to a new one in five steps, with the year, the leagues, the players, the exe and the patches. Your own game is only read.
+- Check And Fix: every problem of a database with its ways out, one of them marked Recommended, and one button for all.
+- The databases of CM3 98/99, CM 99/00 and CM 00/01 as games of CM 01/02.
 - New nations, clubs, players and staff, one by one, from Excel, or a whole division at once.
 - Swap League and Swap Nation: a nation takes the place of another in the leagues of the game.
 - Old Nations, such as the Soviet Union and Yugoslavia, and the Time Machine, which takes the database back to season 1970-71, 1977-78, 1980-81 or 1984-85 with 15 playable nations. The real players of the season come from the Players And Staff Pool or from the old databases that you have.
-- Players And Staff Pool, an optional file with about 791,000 players and coaches and their careers, which you can search, correct and add to.
+- Players And Staff Pool, an optional file with about 794,000 players and coaches and their careers, which you can search, correct and add to.
 - League Sizes, Promotion And Relegation, and Cups for the nations the program lists.
 - Import History and Move Dates.
 - Safe renaming, with one game exe made at the end.
@@ -30,7 +34,7 @@ What each tool can do, in a little more detail. Versions and files are in [Downl
 
 ## CM Save Editor
 
-- Players, staff, contracts, clubs, injuries and shortlists of a saved game.
+- Players, staff, referees, contracts, clubs, injuries and shortlists of a saved game.
 - Suspensions: who is suspended, for how long and why. Remove them for one player, a club or the whole save.
 - Custom Command changes a whole squad or list at once.
 - Check And Fix The Save finds broken links and other faults, and fixes those that can be fixed.
@@ -38,6 +42,8 @@ What each tool can do, in a little more detail. Versions and files are in [Downl
 ## CM Start Year
 
 - A new start year, before or after 2001, with or without moving the dates.
+- Check And Fix: what is wrong with the exe and its database in one list, with one button for all the recommended ways out.
+- Undo Last Change puts back the exe and the database together.
 - Database Names: fits the exe to databases of other eras.
 - Options of CM0102Patcher, such as speed and screen resolution.
 
@@ -45,6 +51,7 @@ What each tool can do, in a little more detail. Versions and files are in [Downl
 
 - 93 known patches in groups, each with a description and its author.
 - Every old byte is checked before a change, with backup and undo.
+- Check And Fix: what is wrong or missing in the exe in one list, with one button for all the recommended ways out.
 - A scan for changes in the exe that no known patch explains.
 
 ## CM Real Players Editor
