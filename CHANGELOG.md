@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-30
+- Texts for CM Database Builder 4.5 with the Players And Staff Pool 1.9: 23 seasons in the Time Machine and points for a win.
 - Texts for the new releases: CM Database Builder 4.4 with the Players And Staff Pool 1.8, CM Database Tool 7.6, CM Start Year 3.0, CM Patch Manager 2.5 and CM Save Editor 1.2.
 
 ## 2026-12-27
