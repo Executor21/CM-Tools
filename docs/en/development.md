@@ -1,6 +1,6 @@
 ## Roadmap
 
-- **Time Machine.** Seasons 1970-71, 1977-78, 1980-81 and 1984-85, with their real players, are in CM Database Builder. Research goes on for other seasons between 1965 and 2000.
+- **Time Machine.** Seasons 1970-71, 1977-78 and every one from 1980-81 to 2000-01, with their real players, are in CM Database Builder. Other seasons between 1965 and 1980 may follow.
 - **League sizes.** Research on more nations, one at a time.
 
 These are directions, not promises: they come out only if they work reliably in the game.
@@ -29,6 +29,7 @@ CM Tools stands on the work of the [champman0102 community](https://champman0102
 - **Nakre** and **Spectral** for the Tactic Benchmark League, and the creators of its tactics.
 - **Cam F**, **bruebous** and **guidocimm** for the old databases, such as 65-66, 70-71, 77-78 and 84-85.
 - **Wikipedia** and its contributors (CC BY-SA 4.0), **Wikidata** (CC0) and **RSSSF** with its authors, for the old seasons and the Players And Staff Pool. All its sources are in the file "Sources And Terms.txt" of the pool.
+- **James P. Curley** for engsoccerdata, used for the English tables of the old seasons.
 - **davdav** for research on the game's code, the referee name fix and the exe work behind the old databases.
 - **Footballer**, **hodgy**, **Alan_v2**, **Bhaalspawn** and **Dermotron** for their work on leagues and nations.
 - **Sports Interactive** and **Eidos** for the game.

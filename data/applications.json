@@ -57,8 +57,8 @@
         "cm0102",
         "bosman"
       ],
-      "description_en": "Builds new databases with your own nations, clubs, players and staff, and takes you from your game to a new one in five steps. It swaps leagues between nations, brings back old nations and four old seasons from 1970-71 to 1984-85, imports people from Excel, and checks the limits of the game before anything is saved.",
-      "description_el": "Φτιάχνει νέες βάσεις με δικές σου χώρες, συλλόγους, παίκτες και προσωπικό, και σε πάει από το παιχνίδι σου σε ένα νέο με πέντε βήματα. Ανταλλάσσει πρωταθλήματα μεταξύ χωρών, φέρνει πίσω παλιές χώρες και τέσσερις παλιές σεζόν από το 1970-71 ως το 1984-85, εισάγει πρόσωπα από Excel και ελέγχει τα όρια του παιχνιδιού πριν αποθηκευτεί οτιδήποτε.",
+      "description_en": "Builds new databases with your own nations, clubs, players and staff, and takes you from your game to a new one in five steps. It swaps leagues between nations, brings back old nations and 23 old seasons, every one from 1980-81 to 2000-01 among them, imports people from Excel, and checks the limits of the game before anything is saved.",
+      "description_el": "Φτιάχνει νέες βάσεις με δικές σου χώρες, συλλόγους, παίκτες και προσωπικό, και σε πάει από το παιχνίδι σου σε ένα νέο με πέντε βήματα. Ανταλλάσσει πρωταθλήματα μεταξύ χωρών, φέρνει πίσω παλιές χώρες και 23 παλιές σεζόν, μαζί και όλες από το 1980-81 ως το 2000-01, εισάγει πρόσωπα από Excel και ελέγχει τα όρια του παιχνιδιού πριν αποθηκευτεί οτιδήποτε.",
       "task_en": "Build a new database",
       "task_el": "Φτιάξε μια νέα βάση",
       "core_version_file": "src/cm0102-core/VENDORED.md",
