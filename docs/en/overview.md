@@ -12,11 +12,11 @@ What each tool can do, in a little more detail. Versions and files are in [Downl
 ## CM Database Tool
 
 - Editing of players, staff, clubs, nations, competitions, stadiums, cities, awards, referees, loans and future transfers.
-- Import and export with Excel and CSV, with a preview: people, clubs, referees, and the histories of competitions, awards and careers.
+- Import and export with Excel and CSV, with a preview: people, clubs, nations, competitions, referees, cities, stadiums, and the histories of competitions, awards and careers.
 - A full check of every link in the database. Every problem shows its ways out with one marked Recommended, one button does them all, and one Undo takes them back.
 - Search for duplicates, and comparison of two databases.
 - Safe deletion of clubs, stadiums and cities.
-- Adapt To CM0102: older databases on the original exe, and the whole database of CM3 98/99, CM 99/00 or CM 00/01 in one go.
+- Adapt To CM0102: a whole older database on the original exe in one go, that of CM3 98/99, CM 99/00 or CM 00/01 too. It writes a complete Data folder, repairs what would stop the game, and only reads your own files.
 
 ## CM Database Builder
 

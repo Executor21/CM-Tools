@@ -15,6 +15,7 @@
 
 - A database changed with CM Database Tool before 6.7 or with CM Database Builder before 2.7 can give foreign names to new players of a nation. Run Check Database, or Validate Database, once and apply the fix.
 - A database adapted with CM Database Tool before 6.5 needs Adapt To CM0102 again.
+- A Saturn database from v4 to v9 adapted with CM Database Tool before 7.7 can stop the game at Initialising Game Data. Run Adapt To CM0102 again from the original Saturn files.
 - If you deleted a city, stadium or club with CM Database Builder 2.9 or older, go back to the backup from before the deletion. Some links behind the deleted row moved to the wrong record.
 - A database whose nations or leagues were swapped with CM Database Builder before 3.3, and that had rivals of national teams, keeps wrong rivals. Make it again from the original database.
 - An exe changed with CM Start Year before 2.8 for a start before 2001 needs one Apply of the same year.
