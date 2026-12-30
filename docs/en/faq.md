@@ -2,7 +2,7 @@
 
 ## Are The Tools Free?
 
-Yes. All of them are free and open source under the MIT licence.
+Yes. All of them are free and open source. Our own code is under the MIT licence, and the parts by others keep their own licence.
 
 ## Is The Game Included?
 
