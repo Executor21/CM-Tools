@@ -28,7 +28,7 @@
 - **Scottapotamus** για το CM3 Utils και την τεκμηρίωση των παλιότερων παιχνιδιών.
 - **Nakre** και **Spectral** για το Tactic Benchmark League, και στους δημιουργούς των τακτικών του.
 - **Cam F**, **bruebous** και **guidocimm** για τις παλιές βάσεις, όπως 65-66, 70-71, 77-78 και 84-85.
-- **Wikipedia** και όσοι γράφουν εκεί (CC BY-SA 4.0), **Wikidata** (CC0) και **RSSSF** με τους συγγραφείς του, για τις παλιές σεζόν και το Players And Staff Pool. Όλες οι πηγές του είναι στο αρχείο «Sources And Terms.txt» του pool.
+- **Wikipedia** και όσοι γράφουν εκεί (CC BY-SA 4.0), **Wikidata** (CC0) και **RSSSF** με τους συγγραφείς του, για τις παλιές σεζόν και το CM Players And Staff Pool. Όλες οι πηγές του είναι στο αρχείο «Sources And Terms.txt» του pool.
 - **James P. Curley** για το engsoccerdata, από όπου πήραμε αγγλικές βαθμολογίες των παλιών σεζόν.
 - **davdav** για την έρευνα στον κώδικα του παιχνιδιού, τη διόρθωση στα ονόματα των διαιτητών και τη δουλειά στο exe πίσω από τις παλιές βάσεις.
 - **Footballer**, **hodgy**, **Alan_v2**, **Bhaalspawn** και **Dermotron** για τη δουλειά τους σε πρωταθλήματα και χώρες.
