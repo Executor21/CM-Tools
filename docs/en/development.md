@@ -28,7 +28,7 @@ CM Tools stands on the work of the [champman0102 community](https://champman0102
 - **Scottapotamus** for CM3 Utils and its documentation of the older games.
 - **Nakre** and **Spectral** for the Tactic Benchmark League, and the creators of its tactics.
 - **Cam F**, **bruebous** and **guidocimm** for the old databases, such as 65-66, 70-71, 77-78 and 84-85.
-- **Wikipedia** and its contributors (CC BY-SA 4.0), **Wikidata** (CC0) and **RSSSF** with its authors, for the old seasons and the Players And Staff Pool. All its sources are in the file "Sources And Terms.txt" of the pool.
+- **Wikipedia** and its contributors (CC BY-SA 4.0), **Wikidata** (CC0) and **RSSSF** with its authors, for the old seasons and the CM Players And Staff Pool. All its sources are in the file "Sources And Terms.txt" of the pool.
 - **James P. Curley** for engsoccerdata, used for the English tables of the old seasons.
 - **davdav** for research on the game's code, the referee name fix and the exe work behind the old databases.
 - **Footballer**, **hodgy**, **Alan_v2**, **Bhaalspawn** and **Dermotron** for their work on leagues and nations.
