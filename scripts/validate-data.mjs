@@ -92,7 +92,7 @@ export function validateReleases(data, registry) {
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const registry = readJson(join(CONTENT, 'data/applications.json'));
-  const releases = join(ROOT, 'data/releases.json');
+  const releases = process.env.RELEASES_FILE || join(ROOT, 'data/releases.json');
   const problems = [
     ...validateRegistry(registry),
     ...validateTranslations(readJson(join(CONTENT, 'data/translations.json')), registry),
