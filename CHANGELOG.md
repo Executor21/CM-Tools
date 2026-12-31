@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-31
+- Texts for the new releases: CM Database Builder 4.6, CM Database Tool 7.8, CM Start Year 3.1 and CM Patch Manager 2.6.
 - Texts for CM Players And Staff Pool 2.0.
 - The pool is called CM Players And Staff Pool now. Its download is found under the new and the old name (`also_named`).
 - `data/settings.json`: the parts of the first page, the number of latest releases, checksums, forum links and the visit counter can be turned on and off.

@@ -36,8 +36,8 @@
         "cm0102",
         "bosman"
       ],
-      "description_en": "Edits, checks and repairs the game database: players, staff, clubs, nations and competitions, with Excel and CSV import and export. It shows the ways out of every problem with one recommended, and adapts a whole older database to the original CM 01/02 exe, with what would stop the game repaired.",
-      "description_el": "Επεξεργάζεται, ελέγχει και επισκευάζει τη βάση του παιχνιδιού: παίκτες, προσωπικό, συλλόγους, χώρες και διοργανώσεις, με εισαγωγή και εξαγωγή Excel και CSV. Δείχνει τις λύσεις για κάθε πρόβλημα με μία προτεινόμενη, και προσαρμόζει ολόκληρη μια παλιότερη βάση στο αρχικό exe του CM 01/02, διορθώνοντας ό,τι θα σταματούσε το παιχνίδι.",
+      "description_en": "Edits, checks and repairs the game database: players, staff, clubs, nations and competitions, with Excel and CSV import and export. It shows the ways out of every problem with one recommended, and adapts a whole older database to the original CM 01/02 exe, with what would stop the game repaired. It names the start year that fits an update and has hundreds of old winners ready for the history.",
+      "description_el": "Επεξεργάζεται, ελέγχει και επισκευάζει τη βάση του παιχνιδιού: παίκτες, προσωπικό, συλλόγους, χώρες και διοργανώσεις, με εισαγωγή και εξαγωγή Excel και CSV. Δείχνει τις λύσεις για κάθε πρόβλημα με μία προτεινόμενη, και προσαρμόζει ολόκληρη μια παλιότερη βάση στο αρχικό exe του CM 01/02, διορθώνοντας ό,τι θα σταματούσε το παιχνίδι. Λέει ποια χρονιά έναρξης ταιριάζει σε ένα update και έχει έτοιμους εκατοντάδες παλιούς νικητές για το ιστορικό.",
       "task_en": "Edit, check or repair a database",
       "task_el": "Επεξεργάσου, έλεγξε ή επισκεύασε μια βάση",
       "core_version_file": "src/cm0102-core/VENDORED.md",
@@ -57,8 +57,8 @@
         "cm0102",
         "bosman"
       ],
-      "description_en": "Builds new databases with your own nations, clubs, players and staff, and takes you from your game to a new one in five steps. It swaps leagues between nations, brings back old nations and 23 old seasons, every one from 1980-81 to 2000-01 among them, imports people from Excel, and checks the limits of the game before anything is saved.",
-      "description_el": "Φτιάχνει νέες βάσεις με δικές σου χώρες, συλλόγους, παίκτες και προσωπικό, και σε πάει από το παιχνίδι σου σε ένα νέο με πέντε βήματα. Ανταλλάσσει πρωταθλήματα μεταξύ χωρών, φέρνει πίσω παλιές χώρες και 23 παλιές σεζόν, μαζί και όλες από το 1980-81 ως το 2000-01, εισάγει πρόσωπα από Excel και ελέγχει τα όρια του παιχνιδιού πριν αποθηκευτεί οτιδήποτε.",
+      "description_en": "Builds new databases with your own nations, clubs, players and staff, and takes you from your game to a new one in five steps. It swaps leagues between nations, brings back old nations and all 36 seasons from 1965-66 to 2000-01, recommends the start year that fits your database, imports people from Excel, and checks the limits of the game before anything is saved.",
+      "description_el": "Φτιάχνει νέες βάσεις με δικές σου χώρες, συλλόγους, παίκτες και προσωπικό, και σε πάει από το παιχνίδι σου σε ένα νέο με πέντε βήματα. Ανταλλάσσει πρωταθλήματα μεταξύ χωρών, φέρνει πίσω παλιές χώρες και και τις 36 σεζόν από το 1965-66 ως το 2000-01, προτείνει τη χρονιά έναρξης που ταιριάζει στη βάση σου, εισάγει πρόσωπα από Excel και ελέγχει τα όρια του παιχνιδιού πριν αποθηκευτεί οτιδήποτε.",
       "task_en": "Build a new database",
       "task_el": "Φτιάξε μια νέα βάση",
       "core_version_file": "src/cm0102-core/VENDORED.md",
@@ -107,8 +107,8 @@
       "games": [
         "cm0102"
       ],
-      "description_en": "Changes the year in which a new game starts, with or without moving the dates of the database, and writes the names of other databases into the exe. It includes the main options of CM0102Patcher.",
-      "description_el": "Αλλάζει τη χρονιά που ξεκινά ένα νέο παιχνίδι, με ή χωρίς μετακίνηση των ημερομηνιών της βάσης, και γράφει στο exe τα ονόματα άλλων βάσεων. Περιέχει τις βασικές επιλογές του CM0102Patcher.",
+      "description_en": "Changes the year in which a new game starts, with or without moving the dates of the database, and writes the names of other databases into the exe. It recommends the year that fits the season of your database. It includes the main options of CM0102Patcher.",
+      "description_el": "Αλλάζει τη χρονιά που ξεκινά ένα νέο παιχνίδι, με ή χωρίς μετακίνηση των ημερομηνιών της βάσης, και γράφει στο exe τα ονόματα άλλων βάσεων. Προτείνει τη χρονιά που ταιριάζει στη σεζόν της βάσης σου. Περιέχει τις βασικές επιλογές του CM0102Patcher.",
       "task_en": "Start the game in another year",
       "task_el": "Ξεκίνα το παιχνίδι σε άλλη χρονιά",
       "core_version_file": "src/cm0102-core/VENDORED.md",
@@ -127,8 +127,8 @@
       "games": [
         "cm0102"
       ],
-      "description_en": "Shows which known patches are in your cm0102.exe and puts them in or takes them out, with a check of every old byte, a backup and undo. It also lists changes that no known patch explains.",
-      "description_el": "Δείχνει ποια γνωστά patches έχει το cm0102.exe σου και τα βάζει ή τα βγάζει, με έλεγχο κάθε παλιού byte, αντίγραφο ασφαλείας και αναίρεση. Δείχνει και αλλαγές που δεν εξηγεί κανένα γνωστό patch.",
+      "description_en": "Shows which known patches are in your cm0102.exe and puts them in or takes them out, with a check of every old byte, a backup and undo. It knows the changes of CM Start Year and CM Database Builder by name, and also lists changes that no known patch explains.",
+      "description_el": "Δείχνει ποια γνωστά patches έχει το cm0102.exe σου και τα βάζει ή τα βγάζει, με έλεγχο κάθε παλιού byte, αντίγραφο ασφαλείας και αναίρεση. Ξέρει με το όνομά τους τις αλλαγές του CM Start Year και του CM Database Builder, και δείχνει και αλλαγές που δεν εξηγεί κανένα γνωστό patch.",
       "task_en": "Put patches in the game, or take them out",
       "task_el": "Βάλε ή βγάλε patches στο παιχνίδι",
       "core_version_file": "src/cm0102-core/VENDORED.md",
