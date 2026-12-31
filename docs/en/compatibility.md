@@ -19,3 +19,5 @@
 - If you deleted a city, stadium or club with CM Database Builder 2.9 or older, go back to the backup from before the deletion. Some links behind the deleted row moved to the wrong record.
 - A database whose nations or leagues were swapped with CM Database Builder before 3.3, and that had rivals of national teams, keeps wrong rivals. Make it again from the original database.
 - An exe changed with CM Start Year before 2.8 for a start before 2001 needs one Apply of the same year.
+- An exe that starts in 2005, 2009, 2013, 2017, 2021 or 2025 and was made with CM Start Year before 3.1 has a wrong first World Cup. Run Check And Fix of CM Start Year, then start a new game.
+- If the game shows a player as "Name, ?", run Check Database of CM Database Tool or Check And Fix of CM Database Builder, then start a new game.

@@ -16,7 +16,8 @@ What each tool can do, in a little more detail. Versions and files are in [Downl
 - A full check of every link in the database. Every problem shows its ways out with one marked Recommended, one button does them all, and one Undo takes them back.
 - Search for duplicates, and comparison of two databases.
 - Safe deletion of clubs, stadiums and cities.
-- Adapt To CM0102: a whole older database on the original exe in one go, that of CM3 98/99, CM 99/00 or CM 00/01 too. It writes a complete Data folder, repairs what would stop the game, and only reads your own files.
+- Adapt To CM0102: a whole older database on the original exe in one go, that of CM3 98/99, CM 99/00 or CM 00/01 too. It writes a complete Data folder, repairs what would stop the game, and only reads your own files. It names the real season of an update, so you know which start year fits.
+- Import History: hundreds of winners and top scorers up to 2001 are ready inside the program.
 
 ## CM Database Builder
 
@@ -26,11 +27,12 @@ What each tool can do, in a little more detail. Versions and files are in [Downl
 - New nations, clubs, players and staff, one by one, from Excel, or a whole division at once.
 - Excel export and import for people, teams, nations, competitions, referees, cities, stadiums, winners, awards and careers.
 - Swap League and Swap Nation: a nation takes the place of another in the leagues of the game.
-- Old Nations, such as the Soviet Union and Yugoslavia, and the Time Machine, which takes the database back to one of 23 seasons: 1970-71, 1977-78 and every one from 1980-81 to 2000-01. The real players of the season come from the CM Players And Staff Pool or from the old databases that you have.
+- Old Nations, such as the Soviet Union and Yugoslavia, and the Time Machine, which takes the database back to any of the 36 seasons from 1965-66 to 2000-01. The real players of the season come from the CM Players And Staff Pool or from the old databases that you have.
 - CM Players And Staff Pool, an optional file with about 808,000 players and coaches and their careers, which you can search, correct and add to.
 - League Sizes, Promotion And Relegation, and Cups for the nations the program lists.
 - Points For A Win: two or three points in each of 69 leagues.
-- Import History and Move Dates.
+- Start year: the real season of your database is marked Recommended.
+- Import History, with hundreds of winners and top scorers up to 2001 ready inside the program, and Move Dates.
 - Safe renaming, with one game exe made at the end.
 - Undo, Redo and Restore Backup.
 
@@ -43,7 +45,8 @@ What each tool can do, in a little more detail. Versions and files are in [Downl
 
 ## CM Start Year
 
-- A new start year, before or after 2001, with or without moving the dates.
+- A new start year, before or after 2001, with or without moving the dates. The real season of your database is marked Recommended.
+- The first World Cup after a later start year has its 32 real nations.
 - Check And Fix: what is wrong with the exe and its database in one list, with one button for all the recommended ways out.
 - Undo Last Change puts back the exe and the database together.
 - Database Names: fits the exe to databases of other eras.
@@ -54,7 +57,7 @@ What each tool can do, in a little more detail. Versions and files are in [Downl
 - 93 known patches in groups, each with a description and its author.
 - Every old byte is checked before a change, with backup and undo.
 - Check And Fix: what is wrong or missing in the exe in one list, with one button for all the recommended ways out.
-- A scan for changes in the exe that no known patch explains.
+- A scan that names the changes of CM Start Year and CM Database Builder, with all 36 seasons of the Time Machine, and lists those that no known patch explains.
 
 ## CM Real Players Editor
 

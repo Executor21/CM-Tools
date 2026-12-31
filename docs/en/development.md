@@ -1,6 +1,6 @@
 ## Roadmap
 
-- **Time Machine.** Seasons 1970-71, 1977-78 and every one from 1980-81 to 2000-01, with their real players, are in CM Database Builder. Other seasons between 1965 and 1980 may follow.
+- **Time Machine.** Every season from 1965-66 to 2000-01, with its real players, is in CM Database Builder.
 - **League sizes.** Research on more nations, one at a time.
 
 These are directions, not promises: they come out only if they work reliably in the game.
