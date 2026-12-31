@@ -55,6 +55,15 @@ test('the extra file is the highest version in any stable release', () => {
   assert.equal(pick(pool('B4.2', '2026-12-27T10:00:00Z', ['Players.And.Staff.Pool.zip', 'Other.1.4.zip'])), null);
 });
 
+test('a renamed extra file is found under all of its names', () => {
+  const pool = (tag, date, name) => release(tag, date, { assets: [{ name, state: 'uploaded', size: 5, browser_download_url: `https://github.com/Executor21/CM-Database-Builder/releases/download/${tag}/${name}` }] });
+  const list = [pool('B4.5', '2026-12-30T10:00:00Z', 'Players.And.Staff.Pool.1.9.zip'), pool('B4.6', '2026-12-31T10:00:00Z', 'CM.Players.And.Staff.Pool.2.0.zip')];
+  const names = ['CM Players And Staff Pool', 'Players And Staff Pool'];
+  assert.equal(selectExtraFile(list, names, 'Executor21').name, 'CM.Players.And.Staff.Pool.2.0.zip');
+  assert.equal(selectExtraFile(list.slice(0, 1), names, 'Executor21').version, '1.9');
+  assert.equal(selectExtraFile(list, 'Players And Staff Pool', 'Executor21').version, '1.9');
+});
+
 test('the changes come from the section of that version only', () => {
   const log = '# Changelog\n\n## 2.9\n- New thing.\n\n## 2.7\n- **Fix, Names:** it works now. More text.\n  - detail\n- Built on cm0102-core 1.7.\n\n## 2.6\n- Old.';
   assert.deepEqual(changesOf(log, '2.7'), ['Fix, Names: it works now.']);

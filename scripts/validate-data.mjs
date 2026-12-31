@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { BUILDS, isReleaseUrl } from './lib/releases.mjs';
-import { ROOT, readJson } from './lib/util.mjs';
+import { CONTENT, DEFAULTS, ROOT, readJson, readSettings, visible } from './lib/util.mjs';
 
 const isText = (v) => typeof v === 'string' && v.trim() !== '';
 const isDate = (v) => typeof v === 'string' && /^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(v) && !Number.isNaN(Date.parse(v));
@@ -13,7 +13,7 @@ export function validateRegistry(registry) {
   const check = (ok, text) => ok || problems.push(text);
   const apps = registry?.applications;
   if (!Array.isArray(apps)) return ['applications.json has no list of applications'];
-  check(apps.length === 10, `applications.json has ${apps.length} entries, not 10`);
+  check(apps.some((a) => !a.hidden && a.application_type === 'application'), 'applications.json has no application to show');
   for (const key of ['id', 'repository', 'website_order']) check(new Set(apps.map((a) => a[key])).size === apps.length, `the same ${key} is used twice`);
   for (const app of apps) {
     const at = app.id ?? '(no id)';
@@ -30,9 +30,17 @@ export function validateRegistry(registry) {
       for (const key of ['name', 'description_en', 'description_el']) check(isText(app.extra_file[key]), `${at}: extra_file ${key} is missing`);
       check(/^[a-z0-9-]+$/.test(app.extra_file.id ?? '') && !apps.some((a) => a.id === app.extra_file.id), `${at}: extra_file id`);
     }
+    check(app.extra_file?.also_named === undefined || (Array.isArray(app.extra_file.also_named) && app.extra_file.also_named.every(isText)), `${at}: extra_file also_named`);
+    check([undefined, true, false].includes(app.hidden), `${at}: hidden`);
     check(!Object.keys(app).some((k) => /^(version|latest|release_date)/.test(k)), `${at}: versions do not belong in the registry`);
   }
   return problems;
+}
+
+export function validateSettings(settings) {
+  return Object.entries(DEFAULTS)
+    .filter(([key, normal]) => (typeof normal === 'boolean' ? typeof settings[key] !== 'boolean' : !Number.isInteger(settings[key]) || settings[key] < 1 || settings[key] > 20))
+    .map(([key]) => `settings.json: ${key}`);
 }
 
 export function validateTranslations({ en = {}, el = {} }, registry) {
@@ -83,12 +91,13 @@ export function validateReleases(data, registry) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const registry = readJson(join(ROOT, 'data/applications.json'));
-  const releases = join(ROOT, 'data/releases.json');
+  const registry = readJson(join(CONTENT, 'data/applications.json'));
+  const releases = process.env.RELEASES_FILE || join(ROOT, 'data/releases.json');
   const problems = [
     ...validateRegistry(registry),
-    ...validateTranslations(readJson(join(ROOT, 'data/translations.json')), registry),
-    ...(existsSync(releases) ? validateReleases(readJson(releases), registry) : []),
+    ...validateTranslations(readJson(join(CONTENT, 'data/translations.json')), registry),
+    ...validateSettings(readSettings()),
+    ...(existsSync(releases) ? validateReleases(readJson(releases), visible(registry)) : []),
   ];
   if (problems.length) {
     console.error(problems.join('\n'));

@@ -1,0 +1,11 @@
+{
+  "visit_counter": true,
+  "home_board": true,
+  "home_tasks": true,
+  "home_latest": true,
+  "home_featured": true,
+  "home_about": true,
+  "latest_count": 5,
+  "checksums": true,
+  "forum_links": true
+}
