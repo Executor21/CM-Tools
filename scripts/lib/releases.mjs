@@ -58,12 +58,12 @@ export function readRelease(raw, owner) {
 }
 
 /**
- * The newest "<name> x.y.zip" among the files of all stable releases, or null.
+ * The newest "<name> x.y.zip" (for any of the names, so a renamed file is still found) among the files of all stable releases, or null.
  * All of them, because an extra file is not uploaded again with every release. GitHub writes spaces as dots.
  */
-export function selectExtraFile(releases, name, owner) {
-  const words = name.split(' ').map((w) => w.replace(/[^\w]/g, '\\$&')).join('[ ._-]+');
-  const pattern = new RegExp(`^${words}[ ._-]+v?(\\d+)\\.(\\d+)\\.zip$`, 'i');
+export function selectExtraFile(releases, names, owner) {
+  const words = [names].flat().map((name) => name.trim().split(/\s+/).map((w) => w.replace(/[^\w]/g, '\\$&')).join('[ ._-]+')).join('|');
+  const pattern = new RegExp(`^(?:${words})[ ._-]+v?(\\d+)\\.(\\d+)\\.zip$`, 'i');
   return releases
     .filter((r) => r && r.draft === false && r.prerelease === false && !Number.isNaN(Date.parse(r.published_at)))
     .flatMap((r) => readRelease(r, owner).assets.map((a) => ({ file: a, version: pattern.exec(a.name)?.slice(1).map(Number), date: Date.parse(r.published_at) })))

@@ -19,10 +19,11 @@ const PATHS = Object.fromEntries([...PAGES, ...DOCS].map((p) => [p.id, p.path]))
 const TITLES = { home: 'site.tagline', applications: 'apps.title', downloads: 'dl.title', documentation: 'docs.title', compatibility: 'compat.title', development: 'dev.title', e404: 'e404.title' };
 const INTROS = { home: 'site.description', applications: 'apps.intro', downloads: 'dl.intro', documentation: 'docs.intro', compatibility: 'compat.intro', development: 'dev.intro', e404: 'e404.text' };
 // The tactics board of the home page, from the goalkeeper to the attack. "join" is the free place.
+// An application that is not here takes a place in the shortest line after the goalkeeper.
 const TEAM = [['cm0102-core'], ['cm-start-year', 'cm-database-tool', 'cm-database-builder', 'cm-patch-manager'], ['cm-save-editor', 'join', 'cm-real-players-editor'], ['cm-tactic-ranks', 'cm-scout', 'cm3-series-suite']];
 
 export function renderPage(site) {
-  const { page, lang, registry, translations, releases, doc } = site;
+  const { page, lang, registry, translations, releases, settings, doc } = site;
   const text = translations[lang];
   const apps = [...registry.applications].sort((a, b) => a.website_order - b.website_order);
   const tools = apps.filter((a) => a.application_type === 'application');
@@ -79,7 +80,7 @@ export function renderPage(site) {
       app.release_tracking && ext(`${url}/releases`, t('rel.all')),
       ext(r.release ? `${url}/tree/${encodeURIComponent(r.release.tag)}` : url, r.release?.version ? t('rel.source_release', { v: r.release.version }) : t('rel.source')),
       ext(url, t('rel.repository')),
-      app.forum_url && ext(app.forum_url, t('rel.forum')),
+      settings.forum_links && app.forum_url && ext(app.forum_url, t('rel.forum')),
     ].filter(Boolean).map((a) => `<li>${a}</li>`).join('');
   };
 
@@ -96,6 +97,9 @@ ${versionLine(app)}
 </article>`;
   };
 
+  const board = TEAM.map((line) => line.filter((id) => id === 'join' || apps.some((a) => a.id === id)));
+  for (const app of apps) if (!board.flat().includes(app.id)) board.slice(1).reduce((a, b) => (b.length < a.length ? b : a)).push(app.id);
+
   const names = (ids) => ids.map((id) => apps.find((a) => a.id === id)?.name).filter(Boolean).join(', ');
   const stale = releases.failed.filter((id) => releases.repositories[id]?.stale);
   const lost = releases.failed.filter((id) => releases.repositories[id]?.status === 'unavailable');
@@ -108,21 +112,21 @@ ${versionLine(app)}
     home: () => `<section class="hero"><div class="wrap">
 <div class="pitch-text"><h1>${t('home.title')}</h1><p class="lead">${t('home.intro', { apps: tools.length })}</p>
 <div class="actions"><a class="button" href="${to('downloads')}"><span>${t('home.cta_download')}</span></a><a class="button quiet" href="${to('applications')}"><span>${t('home.cta_apps')}</span></a></div></div>
-<nav class="pitch" aria-label="${t('home.pitch_label')}">
+${settings.home_board ? `<nav class="pitch" aria-label="${t('home.pitch_label')}">
 <svg viewBox="0 0 600 640" preserveAspectRatio="none" aria-hidden="true"><path class="stripe" d="M0 0h600v80H0zM0 160h600v80H0zM0 320h600v80H0zM0 480h600v80H0z"/><g fill="none" vector-effect="non-scaling-stroke"><path d="M14 14h572v612H14zM14 320h572M160 14v96h280V14M240 14v36h120V14M160 626v-96h280v96M240 626v-36h120v36M250 110a60 60 0 0 0 100 0M250 530a60 60 0 0 1 100 0"/><circle cx="300" cy="320" r="76"/></g></svg>
-${[...TEAM].reverse().map((line) => `<ul>${line.map((id) => {
+${[...board].reverse().map((line) => `<ul>${line.map((id) => {
     if (id === 'join') return `<li><a class="free" href="${to('development')}#${lang === 'el' ? 'βοηθησε' : 'contribute'}"><span aria-hidden="true">+</span>${t('home.join')}</a></li>`;
     const app = apps.find((a) => a.id === id);
     return `<li><a href="${to('applications')}#${h(id)}">${icon(app, 60)}${h(app.name.replace(/^(CM0102|CM3|CM) (?=Core|Series|\w)/, (m) => (m === 'CM ' ? '' : m)))}</a></li>`;
   }).join('')}</ul>`).join('\n')}
-</nav></div></section>
-<section><div class="wrap"><h2>${t('home.tasks_title')}</h2><ul class="tasks">${tools.map((a) => `<li><a href="${to('applications')}#${h(a.id)}">${icon(a, 44)}<span><strong>${h(a[`task_${lang}`])}</strong><small>${h(a.name)}</small></span></a></li>`).join('')}</ul></div></section>
-<section class="tint"><div class="wrap"><h2>${t('home.latest_title')}</h2>${notice}
-<ol class="latest">${byDate.slice(0, 5).map((a) => `<li><a href="${to('downloads')}#${h(a.id)}">${icon(a, 40)}<strong>${h(a.name)}</strong><span class="number">${h(info(a).release.version ?? info(a).release.name)}</span><time datetime="${h(info(a).release.published_at)}">${h(date(info(a).release.published_at))}</time></a></li>`).join('') || `<li>${t('rel.unavailable')}</li>`}</ol>
-<p><a class="button quiet" href="${to('downloads')}"><span>${t('home.latest_all')}</span></a></p>${checked}</div></section>
-<section><div class="wrap"><h2>${t('home.featured_title')}</h2><div class="cards">${apps.filter((a) => a.featured).map(card).join('\n').replaceAll('<h2>', '<h3>').replaceAll('</h2>', '</h3>').replaceAll('<article class="card" id="', '<article class="card" id="featured-')}</div></div></section>
-<section class="tint"><div class="wrap split"><div><h2>${t('home.eco_title')}</h2><p>${t('home.eco_1')}</p><p>${t('home.eco_2')}</p></div>
-<div><h2>${t('home.github_title')}</h2><ul class="links tall"><li>${ext(`https://github.com/${registry.owner}`, t('home.github_owner'))}</li><li>${ext(`https://github.com/${registry.owner}/CM-Tools`, t('home.github_site'))}</li>${apps.map((a) => `<li>${ext(repoUrl(a), h(a.name))}</li>`).join('')}</ul></div></div></section>`,
+</nav>` : ''}</div></section>
+${settings.home_tasks ? `<section><div class="wrap"><h2>${t('home.tasks_title')}</h2><ul class="tasks">${tools.map((a) => `<li><a href="${to('applications')}#${h(a.id)}">${icon(a, 44)}<span><strong>${h(a[`task_${lang}`])}</strong><small>${h(a.name)}</small></span></a></li>`).join('')}</ul></div></section>` : ''}
+${settings.home_latest ? `<section class="tint"><div class="wrap"><h2>${t('home.latest_title')}</h2>${notice}
+<ol class="latest">${byDate.slice(0, settings.latest_count).map((a) => `<li><a href="${to('downloads')}#${h(a.id)}">${icon(a, 40)}<strong>${h(a.name)}</strong><span class="number">${h(info(a).release.version ?? info(a).release.name)}</span><time datetime="${h(info(a).release.published_at)}">${h(date(info(a).release.published_at))}</time></a></li>`).join('') || `<li>${t('rel.unavailable')}</li>`}</ol>
+<p><a class="button quiet" href="${to('downloads')}"><span>${t('home.latest_all')}</span></a></p>${checked}</div></section>` : ''}
+${settings.home_featured && apps.some((a) => a.featured) ? `<section><div class="wrap"><h2>${t('home.featured_title')}</h2><div class="cards">${apps.filter((a) => a.featured).map(card).join('\n').replaceAll('<h2>', '<h3>').replaceAll('</h2>', '</h3>').replaceAll('<article class="card" id="', '<article class="card" id="featured-')}</div></div></section>` : ''}
+${settings.home_about ? `<section class="tint"><div class="wrap split"><div><h2>${t('home.eco_title')}</h2><p>${t('home.eco_1')}</p><p>${t('home.eco_2')}</p></div>
+<div><h2>${t('home.github_title')}</h2><ul class="links tall"><li>${ext(`https://github.com/${registry.owner}`, t('home.github_owner'))}</li><li>${ext(`https://github.com/${registry.owner}/CM-Tools`, t('home.github_site'))}</li>${apps.map((a) => `<li>${ext(repoUrl(a), h(a.name))}</li>`).join('')}</ul></div></div></section>` : ''}`,
 
     applications: () => `<div class="wrap">${top()}${notice}
 <div class="filter" role="group" aria-label="${t('apps.filter')}" hidden><button type="button" data-filter="" aria-pressed="true">${t('apps.all')}</button>${[...new Set(apps.map((a) => a.category))].map((c) => `<button type="button" data-filter="${h(c)}" aria-pressed="false">${t(`cat.${c}`)}</button>`).join('')}</div>
@@ -139,7 +143,7 @@ ${[...TEAM].reverse().map((line) => `<ul>${line.map((id) => {
     : app.release_tracking ? `<p class="hint">${t(r.release ? 'rel.no_assets' : r.status === 'no_release' ? 'rel.none' : 'rel.unavailable')}</p><p>${ext(r.release?.url ?? `${repoUrl(app)}/releases`, t('rel.view_github'), 'button quiet')}</p>`
       : `<p class="hint">${describe(app)}</p>`}
 ${extraFile(app)}<ul class="links">${linksOf(app)}</ul>
-${sums.length ? `<details><summary>${t('dl.checksums')}</summary><p class="hint">${t('dl.checksums_intro')}</p><dl class="sums">${sums.map((f) => `<div><dt>${h(f.name)}</dt><dd><code>${h(f.sha256)}</code></dd></div>`).join('')}</dl></details>` : ''}</div></article>`;
+${settings.checksums && sums.length ? `<details><summary>${t('dl.checksums')}</summary><p class="hint">${t('dl.checksums_intro')}</p><dl class="sums">${sums.map((f) => `<div><dt>${h(f.name)}</dt><dd><code>${h(f.sha256)}</code></dd></div>`).join('')}</dl></details>` : ''}</div></article>`;
   }).join('\n')}</div>${checked}</div>`,
 
     documentation: () => `<div class="wrap">${top()}<ul class="guides">${DOCS.map((d) => {
@@ -148,12 +152,13 @@ ${sums.length ? `<details><summary>${t('dl.checksums')}</summary><p class="hint"
   }).join('')}<li><a href="${to('downloads')}"><strong>${t('dl.title')}</strong><span>${t('dl.which_title')} · ${t('dl.checksums')}</span></a></li><li><a href="${to('compatibility')}"><strong>${t('compat.title')}</strong><span>${t('compat.intro')}</span></a></li></ul></div>`,
 
     compatibility: () => {
-      const core = info(apps.find((a) => a.application_type === 'library'));
+      const library = apps.find((a) => a.application_type === 'library');
+      const core = library && info(library);
       const inside = (a) => (info(a).core_version ? h(info(a).core_version) : t(a.core_version_file ? 'compat.unknown' : 'compat.no_core'));
       return `<div class="wrap">${top()}${notice}
 <div class="table" tabindex="0" role="region" aria-label="${t('compat.title')}"><table><thead><tr>${['app', 'release', 'core', 'games'].map((k) => `<th scope="col">${t(`compat.${k}`)}</th>`).join('')}</tr></thead><tbody>
 ${tools.map((a) => `<tr><th scope="row"><a href="${to('applications')}#${h(a.id)}">${icon(a, 32)}${h(a.name)}</a></th><td data-label="${t('compat.release')}">${info(a).release ? h(info(a).release.version ?? info(a).release.name) : t('compat.none')}</td><td data-label="${t('compat.core')}">${inside(a)}</td><td data-label="${t('compat.games')}">${a.games.map((g) => t(`game.${g}`)).join(', ')}</td></tr>`).join('\n')}</tbody></table></div>
-${core.source_version ? `<p class="hint">${t('compat.core_note', { v: core.source_version })}</p>` : ''}${checked}
+${core?.source_version ? `<p class="hint">${t('compat.core_note', { v: core.source_version })}</p>` : ''}${checked}
 <div class="prose">${markdown(doc(lang, 'compatibility'), mdLink)}</div></div>`;
     },
 
@@ -191,7 +196,7 @@ ${apps.map((a) => `<tr><th scope="row"><a href="${to('applications')}#${h(a.id)}
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src ${COUNTER.origin}; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src ${settings.visit_counter ? COUNTER.origin : "'none'"}; base-uri 'none'; form-action 'none'">
 <title>${title}</title>
 <meta name="description" content="${description}">
 <meta name="color-scheme" content="dark">
@@ -226,7 +231,7 @@ ${page.id === 'e404' ? '<meta name="robots" content="noindex">' : `<link rel="ca
 <main id="content">
 ${body}
 </main>
-<footer><div class="wrap"><p>${t('footer.license')} ${ext(`https://github.com/${registry.owner}`, 'GitHub')}</p><p>${t('footer.trademark')}</p>${page.id === 'e404' ? '' : `<p class="visits" data-origin="${COUNTER.origin}" data-key="${COUNTER.key}" hidden>${t('footer.visits')} <strong></strong></p>`}<p>© 2026 Executor21</p></div></footer>
+<footer><div class="wrap"><p>${t('footer.license')} ${ext(`https://github.com/${registry.owner}`, 'GitHub')}</p><p>${t('footer.trademark')}</p>${page.id === 'e404' || !settings.visit_counter ? '' : `<p class="visits" data-origin="${COUNTER.origin}" data-key="${COUNTER.key}" hidden>${t('footer.visits')} <strong></strong></p>`}<p>© 2026 Executor21</p></div></footer>
 </body>
 </html>
 `;

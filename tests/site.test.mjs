@@ -1,7 +1,7 @@
 // Runs the real scripts against a small stand-in for the GitHub API.
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -10,7 +10,9 @@ import { promisify } from 'node:util';
 import { ROOT, readJson } from '../scripts/lib/util.mjs';
 
 const run = promisify(execFile);
-const registry = readJson(join(ROOT, 'data/applications.json'));
+// A copy of data/ and docs/ that belongs to the tests: the real ones can change without breaking them.
+const CONTENT = join(ROOT, 'tests/content');
+const registry = readJson(join(CONTENT, 'data/applications.json'));
 const dir = mkdtempSync(join(tmpdir(), 'cm-tools-'));
 const RELEASES = join(dir, 'releases.json');
 let server;
@@ -49,7 +51,7 @@ before(async () => {
 after(() => { server.close(); rmSync(dir, { recursive: true, force: true }); });
 
 const script = (name, env = {}) => run(process.execPath, [join(ROOT, 'scripts', name)], {
-  env: { PATH: process.env.PATH, GITHUB_API_URL: api, RETRY_MS: '1', RELEASES_FILE: RELEASES, PREVIOUS_RELEASES: RELEASES, OUT_DIR: join(dir, 'site'), SITE_URL: 'https://example.org/CM-Tools/', ...env },
+  env: { PATH: process.env.PATH, GITHUB_API_URL: api, RETRY_MS: '1', CONTENT_DIR: CONTENT, RELEASES_FILE: RELEASES, PREVIOUS_RELEASES: RELEASES, OUT_DIR: join(dir, 'site'), SITE_URL: 'https://example.org/CM-Tools/', ...env },
 });
 const page = (path) => readFileSync(join(dir, 'site', path, 'index.html'), 'utf8');
 const article = (html, id) => new RegExp(`<article class="\\w+" id="${id}"[\\s\\S]*?</article>`).exec(html)[0];
@@ -153,4 +155,34 @@ test('every page exists in both languages and every inner link and anchor leads 
       if (app.release_tracking) assert.ok(card.includes(`https://github.com/${app.repository}/releases"`), `${app.id}: all releases`);
     }
   }
+});
+
+test('settings.json, hidden and new applications and a renamed extra file', async () => {
+  const own = join(dir, 'content');
+  cpSync(CONTENT, own, { recursive: true });
+  const reg = readJson(join(own, 'data/applications.json'));
+  const find = (id) => reg.applications.find((a) => a.id === id);
+  find('cm-scout').hidden = true;
+  find('cm0102-core').hidden = true;
+  Object.assign(find('cm-database-builder').extra_file, { name: 'New Pool Name', also_named: ['Other', 'Players And Staff Pool'] });
+  reg.applications.push({ ...find('cm-save-editor'), id: 'cm-new', name: 'CM New', repository: 'Executor21/CM-New', website_order: 99, task_en: 'New task' });
+  const save = (settings) => {
+    writeFileSync(join(own, 'data/applications.json'), JSON.stringify(reg));
+    writeFileSync(join(own, 'data/settings.json'), JSON.stringify(settings));
+  };
+  const env = { CONTENT_DIR: own, RELEASES_FILE: join(dir, 'own.json') };
+  save({ visit_counter: false, home_tasks: false, checksums: false, latest_count: 1 });
+  await script('validate-data.mjs', env);
+  await script('fetch-releases.mjs', env);
+  await script('build-site.mjs', env);
+  const home = page('');
+  assert.equal(home.match(/<ol class="latest">[\s\S]*?<\/ol>/)[0].match(/<li>/g).length, 1);
+  assert.doesNotMatch(home, /class="visits"|class="tasks"|abacus|CM-Scout/);
+  assert.match(home, /class="pitch"[\s\S]*applications\/#cm-new/, 'a new application gets a place on the board');
+  const downloads = page('downloads');
+  assert.doesNotMatch(downloads, /<details>|id="cm-scout"/);
+  assert.match(article(downloads, 'cm-database-builder'), /<h3>New Pool Name<\/h3>[\s\S]*Players\.And\.Staff\.Pool\.1\.4\.zip"/);
+  assert.ok(!readFileSync(join(dir, 'site/data/applications.json'), 'utf8').includes('cm-scout'));
+  save({ latest_count: 'many' });
+  await assert.rejects(script('build-site.mjs', env), /settings\.json: latest_count/);
 });

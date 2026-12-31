@@ -1,14 +1,14 @@
-// Reads the ten repositories and writes data/releases.json.
+// Reads the repositories of the registry and writes data/releases.json.
 // A repository that cannot be read keeps its last valid data, marked "stale". Nothing is made up.
 import { appendFileSync, existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { get } from './lib/github.mjs';
 import { changesOf, coreVersionOf, readRelease, selectExtraFile, selectStable } from './lib/releases.mjs';
-import { ROOT, SITE_URL, readJson } from './lib/util.mjs';
+import { CONTENT, ROOT, SITE_URL, readJson, visible } from './lib/util.mjs';
 import { validateReleases } from './validate-data.mjs';
 
 const OUT = process.env.RELEASES_FILE || join(ROOT, 'data/releases.json');
-const registry = readJson(join(ROOT, 'data/applications.json'));
+const registry = visible(readJson(join(CONTENT, 'data/applications.json')));
 const twoPart = (version) => /^(\d+\.\d+)(\.0)?$/.exec(version ?? '')?.[1] ?? version ?? null;
 
 async function readRepository(app) {
@@ -37,7 +37,7 @@ async function readRepository(app) {
     core_version: core ? coreVersionOf(core) : null,
     changes: changelog ? changesOf(changelog, release.version) : [],
     release,
-    ...(app.extra_file && { extra_file: selectExtraFile(list, app.extra_file.name, owner) }),
+    ...(app.extra_file && { extra_file: selectExtraFile(list, [app.extra_file.name, ...(app.extra_file.also_named ?? [])], owner) }),
   };
 }
 

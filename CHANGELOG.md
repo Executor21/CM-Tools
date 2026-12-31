@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31
+- The pool is called CM Players And Staff Pool now. Its download is found under the new and the old name (`also_named`).
+- `data/settings.json`: the parts of the first page, the number of latest releases, checksums, forum links and the visit counter can be turned on and off.
+- An application can be hidden (`hidden`), added or taken out without a change in the code.
+- The tests have texts of their own in `tests/content/`, so a change of the texts never stops the site.
+
 ## 2026-12-30
 - Texts for CM Database Tool 7.7: Adapt To CM0102 for a whole database, and nations, competitions, cities and stadiums with Excel.
 - Texts for CM Database Builder 4.5 with the Players And Staff Pool 1.9: 23 seasons in the Time Machine and points for a win.
