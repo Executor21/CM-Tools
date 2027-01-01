@@ -57,8 +57,8 @@
         "cm0102",
         "bosman"
       ],
-      "description_en": "Builds new databases with your own nations, clubs, players and staff, and takes you from your game to a new one in five steps. It swaps leagues between nations, brings back old nations and all 36 seasons from 1965-66 to 2000-01, recommends the start year that fits your database, imports people from Excel, and checks the limits of the game before anything is saved.",
-      "description_el": "Φτιάχνει νέες βάσεις με δικές σου χώρες, συλλόγους, παίκτες και προσωπικό, και σε πάει από το παιχνίδι σου σε ένα νέο με πέντε βήματα. Ανταλλάσσει πρωταθλήματα μεταξύ χωρών, φέρνει πίσω παλιές χώρες και και τις 36 σεζόν από το 1965-66 ως το 2000-01, προτείνει τη χρονιά έναρξης που ταιριάζει στη βάση σου, εισάγει πρόσωπα από Excel και ελέγχει τα όρια του παιχνιδιού πριν αποθηκευτεί οτιδήποτε.",
+      "description_en": "Builds new databases with your own nations, clubs, players and staff, and takes you from your game to a new one in five steps. It swaps leagues between nations, brings back old nations and all 36 seasons from 1965-66 to 2000-01, plays the European and South American cups of the time, gives the leagues the sizes of any season or your own, recommends the start year that fits your database, imports people from Excel, and checks the limits of the game before anything is saved.",
+      "description_el": "Φτιάχνει νέες βάσεις με δικές σου χώρες, συλλόγους, παίκτες και προσωπικό, και σε πάει από το παιχνίδι σου σε ένα νέο με πέντε βήματα. Ανταλλάσσει πρωταθλήματα μεταξύ χωρών, φέρνει πίσω παλιές χώρες και τις 36 σεζόν από το 1965-66 ως το 2000-01, παίζει τα ευρωπαϊκά και τα νοτιοαμερικανικά κύπελλα της εποχής, δίνει στα πρωταθλήματα τα μεγέθη όποιας σεζόν θέλεις ή τα δικά σου, προτείνει τη χρονιά έναρξης που ταιριάζει στη βάση σου, εισάγει πρόσωπα από Excel και ελέγχει τα όρια του παιχνιδιού πριν αποθηκευτεί οτιδήποτε.",
       "task_en": "Build a new database",
       "task_el": "Φτιάξε μια νέα βάση",
       "core_version_file": "src/cm0102-core/VENDORED.md",

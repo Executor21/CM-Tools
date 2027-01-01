@@ -21,3 +21,4 @@
 - An exe changed with CM Start Year before 2.8 for a start before 2001 needs one Apply of the same year.
 - An exe that starts in 2005, 2009, 2013, 2017, 2021 or 2025 and was made with CM Start Year before 3.1 has a wrong first World Cup. Run Check And Fix of CM Start Year, then start a new game.
 - If the game shows a player as "Name, ?", run Check Database of CM Database Tool or Check And Fix of CM Database Builder, then start a new game.
+- An exe of CM Database Builder before 4.7 keeps the leagues and cups of its version. For the new ones make a new game exe and start a new game.

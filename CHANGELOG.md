@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01
+- Texts for the new releases: CM Database Builder 4.7 and CM Patch Manager 2.7.
+
 ## 2026-12-31
 - Texts for the new releases: CM Database Builder 4.6, CM Database Tool 7.8, CM Start Year 3.1 and CM Patch Manager 2.6.
 - Texts for CM Players And Staff Pool 2.0.
