@@ -1,7 +1,7 @@
 ## Roadmap
 
 - **Time Machine.** Every season from 1965-66 to 2000-01, with its real players, is in CM Database Builder.
-- **League sizes.** Research on more nations, one at a time.
+- **League sizes.** Own numbers of clubs in 17 nations are in CM Database Builder. More nations may follow, one at a time.
 
 These are directions, not promises: they come out only if they work reliably in the game.
 

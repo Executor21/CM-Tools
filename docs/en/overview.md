@@ -29,7 +29,9 @@ What each tool can do, in a little more detail. Versions and files are in [Downl
 - Swap League and Swap Nation: a nation takes the place of another in the leagues of the game.
 - Old Nations, such as the Soviet Union and Yugoslavia, and the Time Machine, which takes the database back to any of the 36 seasons from 1965-66 to 2000-01. The real players of the season come from the CM Players And Staff Pool or from the old databases that you have.
 - CM Players And Staff Pool, an optional file with about 808,000 players and coaches and their careers, which you can search, correct and add to.
-- League Sizes, Promotion And Relegation, and Cups for the nations the program lists.
+- League Sizes: for 15 nations the real numbers of clubs of any season from 1965-66 to 2000-01, and My Own Numbers in 17 nations.
+- Cups of the time in old seasons: the Cup Winners' Cup until 1998-99, the old Champions Cup and UEFA Cup, the Supercopa and the Copa CONMEBOL. The competitions between countries have the names of their years.
+- Promotion And Relegation, and Cups for the nations the program lists.
 - Points For A Win: two or three points in each of 69 leagues.
 - Start year: the real season of your database is marked Recommended.
 - Import History, with hundreds of winners and top scorers up to 2001 ready inside the program, and Move Dates.
@@ -57,7 +59,7 @@ What each tool can do, in a little more detail. Versions and files are in [Downl
 - 93 known patches in groups, each with a description and its author.
 - Every old byte is checked before a change, with backup and undo.
 - Check And Fix: what is wrong or missing in the exe in one list, with one button for all the recommended ways out.
-- A scan that names the changes of CM Start Year and CM Database Builder, with all 36 seasons of the Time Machine, and lists those that no known patch explains.
+- A scan that names the changes of CM Start Year and CM Database Builder, with all 36 seasons of the Time Machine, the league sizes and the cups of the time, and lists those that no known patch explains.
 
 ## CM Real Players Editor
 
